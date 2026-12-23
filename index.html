@@ -5,323 +5,296 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hearth &amp; Flow · Sauna and cold plunge on Lake Michigan</title>
 <meta name="description" content="A wood-fired mobile sauna on the shore of Lake Michigan. Guided sauna sessions for small groups, with a cold plunge in the lake and time to rest by the water.">
-<meta property="og:title" content="Hearth & Flow · Sauna and cold plunge on Lake Michigan">
+<meta property="og:title" content="Hearth & Flow · Aufguss sauna and cold plunge">
 <meta property="og:description" content="A wood-fired mobile sauna on the shore of Lake Michigan. Guided sessions, a cold plunge, and time to rest by the water.">
-<meta property="og:image" content="assets/photos/steam-pour.jpg">
-<meta name="theme-color" content="#F7F3EE">
+<meta name="theme-color" content="#0B1F28">
 <link rel="icon" type="image/svg+xml" href="assets/logos/E_Emblem/HearthAndFlow_Emblem_Mark_Color.svg" id="favicon">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#F7F3EE; --sand:#EEE6DB; --line:#DDD3C6; --text:#1E2B30; --body:#46545A; --muted:#6B767B;
-  --ember:#C4562F; --glacier:#4F93B8;
+  --night:#0B1F28; --ink:#112E3B; --lake:#1B4A60; --bone:#F2ECE3; --sand:#E6DCCD;
+  --ember:#D8512A; --flame:#F2A541; --glacier:#56A8D6; --frost:#B5DDF0; --deep:#226E9E;
   --serif:"Playfair Display", Georgia, serif; --sans:Jost, "Segoe UI", system-ui, sans-serif;
-  --max:1200px; --pad:clamp(20px,5vw,56px);
+  --max:1240px; --pad:clamp(18px,4vw,40px);
 }
-[data-logo=F]{--serif:"Fraunces", Georgia, serif}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{margin:0;background:var(--bg);color:var(--text);font:300 18px/1.75 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
-img{display:block;max-width:100%;height:auto}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--night);color:var(--bone);font:17px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
 a{color:inherit}
-h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;line-height:1.14}
-h1{font-size:clamp(40px,5vw,66px);letter-spacing:-.01em}
-h2{font-size:clamp(30px,3.4vw,44px)}
-h3{font-size:22px;line-height:1.3}
-p{margin:0 0 1.1em}
-strong{font-weight:500}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.05;margin:0}
+h2{font-size:clamp(34px,5vw,56px)}
+h3{font-size:24px;line-height:1.2}
+p{margin:0 0 1em}
+em{font-style:italic;font-weight:500}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
-.eyebrow{font:400 13px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 20px}
-.body{color:var(--body)}
-.muted{color:var(--muted)}
-section{padding:clamp(80px,10vw,132px) 0}
+.lede{font-size:clamp(18px,1.6vw,20px);max-width:58ch}
+.btn{display:inline-flex;align-items:center;gap:.5em;min-height:48px;padding:0 26px;border-radius:999px;font:600 16px/1 var(--sans);text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .2s,background .2s,color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--flame);outline-offset:3px}
+.btn-fire{background:var(--ember);color:#fff}
+.btn-fire:hover{background:#c2441f}
+.btn-ghost{border-color:currentColor}
 
-.button{display:inline-block;padding:15px 26px;background:var(--text);color:var(--bg);text-decoration:none;font:400 15px/1 var(--sans);letter-spacing:.04em;border-radius:3px;border:0;cursor:pointer;transition:background .2s}
-.button:hover{background:#34454c}
-.link{text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px;font-weight:400}
-.link:hover{color:var(--ember)}
-a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--glacier);outline-offset:3px}
+/* ---------- nav */
+.nav{position:fixed;inset:0 0 auto;z-index:20;transition:background .3s,box-shadow .3s}
+.nav.solid{background:rgba(11,31,40,.92);backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(242,236,227,.08)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:76px}
+.nav .brand img{height:44px;width:auto}
+[data-logo=E] .nav .brand img{height:30px}
+.nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;font-weight:500}
+.nav ul a{text-decoration:none;opacity:.85}
+.nav ul a:hover{opacity:1;color:var(--flame)}
+.nav .btn{min-height:44px;padding:0 20px}
+@media(max-width:900px){.nav ul{display:none}}
+@media(max-width:520px){[data-logo=E] .nav .brand img{height:22px}.nav .brand img{height:34px}.nav .btn{min-height:40px;padding:0 16px;font-size:15px}}
 
-/* nav */
-.nav{position:sticky;top:0;z-index:20;background:rgba(247,243,238,.95);backdrop-filter:blur(6px);border-bottom:1px solid transparent;transition:border-color .2s}
-.nav.scrolled{border-color:var(--line)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;height:76px}
-.brand img{height:26px;width:auto}
-[data-logo=F] .brand img{height:34px}
-.nav ul{display:flex;align-items:center;gap:32px;list-style:none;margin:0;padding:0;font-size:15px;font-weight:400}
-.nav ul a{text-decoration:none}
-.nav ul a:hover{color:var(--ember)}
-@media(max-width:880px){.nav ul li:not(:last-child){display:none}}
-@media(max-width:420px){.brand img{height:19px}[data-logo=F] .brand img{height:27px}.nav ul{font-size:14px}}
+/* ---------- hero */
+.hero{position:relative;min-height:clamp(640px,94svh,980px);display:flex;align-items:center;overflow:hidden;
+  background:radial-gradient(42% 55% at 74% 50%,rgba(181,221,240,.09),transparent 70%),linear-gradient(180deg,#071822 0%,#0B1F28 55%,#10303d 100%)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:rgba(242,236,227,.12)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,6vw,96px);align-items:center;width:100%;padding-top:120px;padding-bottom:72px}
+.kicker{font:500 13px/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--frost);margin:0 0 26px}
+.hero h1{font-size:clamp(42px,5.4vw,76px);max-width:13ch;letter-spacing:-.01em}
+.hero h1 em{color:var(--frost)}
+.hero .lede{margin:26px 0 34px;max-width:44ch;color:#e9e1d4}
+.hero .cta{display:flex;flex-wrap:wrap;gap:14px}
+.hero .meta{margin-top:30px;font-size:15px;opacity:.7}
+.hero-art{display:grid;place-items:center}
+.hero-art img{width:100%;max-height:min(560px,64vh);object-fit:contain}
+@media(max-width:520px){.kicker{letter-spacing:.16em;font-size:12px}}
+@media(max-width:860px){.hero-grid{grid-template-columns:minmax(0,1fr);padding-top:104px}.hero-art{order:-1}.hero-art img{max-height:min(300px,70vw)}}
 
-/* photos */
-.photo{margin:0;border-radius:4px;overflow:hidden;background:var(--sand)}
-.photo img{width:100%;height:100%;object-fit:cover}
+/* ---------- marquee */
+.band{background:var(--ember);color:#fff;overflow:hidden;white-space:nowrap;font:500 clamp(20px,2.4vw,28px)/1 var(--serif);font-style:italic}
+.band div{display:inline-flex;gap:40px;padding:18px 0;animation:slide 38s linear infinite}
+.band span::after{content:"✦";font-style:normal;font-size:.6em;margin-left:40px;opacity:.8;vertical-align:middle}
+@keyframes slide{to{transform:translateX(-50%)}}
 
-/* hero */
-.hero{padding:clamp(28px,4vw,56px) 0 clamp(80px,9vw,120px)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(36px,6vw,80px);align-items:center}
-.hero .photo{aspect-ratio:4/5}
-.hero .photo img{object-position:72% 50%}
-.hero p.intro{font-size:clamp(18px,1.6vw,20px);max-width:40ch;margin:24px 0 34px;color:var(--body)}
-.hero .actions{display:flex;flex-wrap:wrap;align-items:center;gap:22px 30px}
-.hero .note{margin-top:40px;font-size:15px;color:var(--muted)}
-@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .photo{aspect-ratio:4/3;order:-1}}
-
-/* how it works */
-.how{background:#fff}
-.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 64px;align-items:end;margin-bottom:56px}
+/* ---------- ritual */
+.light{background:var(--bone);color:var(--ink)}
+section{padding:clamp(72px,10vw,128px) 0}
+.head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 64px;align-items:end;margin-bottom:56px}
 .head p{margin:0}
 @media(max-width:820px){.head{grid-template-columns:minmax(0,1fr)}}
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px;list-style:none;margin:0;padding:0}
-.steps li{border-top:1px solid var(--line);padding-top:22px}
-.steps .n{display:block;font:400 14px/1 var(--sans);letter-spacing:.08em;margin-bottom:18px}
-.steps h3{margin-bottom:8px}
-.steps p{margin:0;color:var(--body)}
-@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+.track{height:10px;border-radius:10px;background:linear-gradient(90deg,var(--ember),var(--flame) 30%,#c9b9a4 52%,var(--frost) 72%,var(--glacier));margin-bottom:28px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.step{background:#fff;border-radius:18px;padding:26px 24px 28px;box-shadow:0 1px 0 rgba(17,46,59,.06)}
+.step svg{width:52px;height:52px;margin-bottom:18px}
+.step h3{margin-bottom:10px}
+.step p{margin:0;color:#3a4f59}
+.step small{display:block;margin-top:16px;font-weight:600;color:var(--deep);font-size:14px}
+.step:nth-child(-n+2) small{color:var(--ember)}
+@media(max-width:1000px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.steps{grid-template-columns:minmax(0,1fr)}}
+.note{margin-top:28px;font-size:15px;color:#4c5f68}
 
-/* heat & cold pair */
-.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px)}
-.pair .photo{aspect-ratio:3/2;margin-bottom:26px}
-.pair h3{display:flex;align-items:center;gap:12px;margin-bottom:10px}
-.pair h3::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
-.pair p{margin:0;color:var(--body);max-width:46ch}
-@media(max-width:760px){.pair{grid-template-columns:minmax(0,1fr);gap:56px}}
+/* ---------- aufguss explainer */
+.dark{background:var(--ink)}
+.explain{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.word{font:italic 500 clamp(64px,11vw,148px)/1.1 var(--serif);color:var(--flame);margin:0 0 12px}
+.say{font-size:20px;opacity:.85;margin-bottom:30px}
+.photo{margin:0;border-radius:18px;overflow:hidden;aspect-ratio:4/5}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:62% 50%}
+.oils{display:grid;gap:14px}
+.oil{display:grid;grid-template-columns:64px minmax(0,1fr);gap:18px;align-items:center;padding:18px;border-radius:16px;background:rgba(242,236,227,.06)}
+.oil i{width:64px;height:64px;border-radius:50%;display:block}
+.oil b{display:block;font:600 20px/1.2 var(--serif)}
+.oil span{opacity:.8;font-size:16px}
+@media(max-width:820px){.explain{grid-template-columns:minmax(0,1fr)}}
 
-/* guided */
-.guided{background:var(--sand)}
-.split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(36px,6vw,88px);align-items:center}
-.split .photo{aspect-ratio:5/4}
-.split .photo img{object-position:60% 40%}
-.say{font-size:15px;color:var(--muted)}
-@media(max-width:820px){.split{grid-template-columns:minmax(0,1fr)}}
+/* ---------- fire | ice */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:0}
+.split > div{padding:clamp(64px,9vw,120px) max(var(--pad),calc((100vw - var(--max))/2 + var(--pad)))}
+.split .fire{background:var(--ember);color:#fff;padding-right:clamp(28px,5vw,64px)}
+.split .ice{background:var(--frost);color:var(--ink);padding-left:clamp(28px,5vw,64px)}
+.split h2{margin-bottom:20px}
+.split ul{margin:24px 0 0;padding:0;list-style:none;display:grid;gap:12px}
+.split li{padding-left:28px;position:relative}
+.split li::before{content:"";position:absolute;left:0;top:.62em;width:14px;height:2px;background:currentColor}
+@media(max-width:760px){.split{grid-template-columns:minmax(0,1fr)}.split .fire,.split .ice{padding-left:var(--pad);padding-right:var(--pad)}}
+.safety{background:var(--bone);color:var(--ink);padding:22px 0;font-size:15px}
 
-/* sessions */
-.rows{border-top:1px solid var(--text)}
-.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) 110px;gap:10px 40px;padding:28px 0;border-bottom:1px solid var(--line);align-items:baseline}
-.row h3{font-size:24px}
-.row .len{display:block;font:400 14px/1.6 var(--sans);color:var(--muted);margin-top:4px}
-.row p{margin:0;color:var(--body)}
-.row .price{font:400 24px/1 var(--serif);text-align:right}
-@media(max-width:720px){.row{grid-template-columns:minmax(0,1fr)}.row .price{text-align:left}}
-.small{font-size:14px;color:var(--muted);margin-top:20px}
-.dates{margin-top:48px;padding:26px 30px;background:#fff;border-radius:4px;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
-.dates p{margin:0}
+/* ---------- tickets */
+.tickets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.ticket{border-radius:20px;padding:30px 28px;background:rgba(242,236,227,.05);border:1px solid rgba(242,236,227,.14);display:flex;flex-direction:column}
+.ticket.feature{background:linear-gradient(160deg,#1d4a5f,#112E3B 70%);border-color:rgba(86,168,214,.5)}
+.ticket h3{font-size:28px}
+.ticket .price{font:600 44px/1 var(--serif);margin:18px 0 4px;color:var(--flame)}
+.ticket .per{font-size:15px;opacity:.7;margin-bottom:18px}
+.ticket ul{padding:0;margin:0 0 26px;list-style:none;display:grid;gap:8px;flex:1}
+.ticket li::before{content:"— ";color:var(--glacier)}
+@media(max-width:900px){.tickets{grid-template-columns:minmax(0,1fr)}}
+.sample{font-size:14px;opacity:.6;margin-top:18px}
 
-/* where */
-.where{padding-top:0}
-.where .split{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
-.where .photo{aspect-ratio:4/5}
-.where ul{list-style:none;margin:28px 0 0;padding:0}
-.where li{padding:12px 0;border-bottom:1px solid var(--line);color:var(--body)}
-.where li:first-child{border-top:1px solid var(--line)}
-@media(max-width:820px){.where .split{grid-template-columns:minmax(0,1fr)}.where .photo{aspect-ratio:4/3}}
+/* ---------- where */
+.where{background:var(--night);position:relative;overflow:hidden}
+.places{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:8px}
+.place{border-top:2px solid var(--glacier);padding-top:20px}
+.place h3{margin-bottom:8px}
+.place p{opacity:.8;margin:0}
+@media(max-width:820px){.places{grid-template-columns:minmax(0,1fr)}}
+.beach{margin:64px 0 0;border-radius:18px;overflow:hidden;aspect-ratio:21/9}
+.beach img{width:100%;height:100%;object-fit:cover;object-position:50% 38%}
+@media(max-width:700px){.beach{aspect-ratio:4/3}}
 
-/* good to know */
-.know{background:#fff}
-.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,6vw,96px)}
-.cols ul{margin:18px 0 0;padding:0;list-style:none}
-.cols li{padding:11px 0;border-bottom:1px solid var(--line);color:var(--body)}
-.cols li:first-child{border-top:1px solid var(--line)}
-.care{margin-top:44px;font-size:15px;color:var(--muted);max-width:72ch}
-@media(max-width:720px){.cols{grid-template-columns:minmax(0,1fr)}}
-
-/* faq */
-.faq{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:40px clamp(40px,7vw,110px)}
-@media(max-width:820px){.faq{grid-template-columns:minmax(0,1fr)}}
-details{border-bottom:1px solid var(--line)}
-details:first-of-type{border-top:1px solid var(--line)}
-summary{cursor:pointer;list-style:none;padding:22px 40px 22px 0;position:relative;font:400 20px/1.4 var(--serif)}
+/* ---------- faq */
+.faq{max-width:860px}
+details{border-bottom:1px solid rgba(17,46,59,.18)}
+summary{cursor:pointer;list-style:none;padding:22px 40px 22px 0;position:relative;font:600 21px/1.3 var(--serif)}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";position:absolute;right:4px;top:20px;font:300 26px/1 var(--sans);color:var(--muted)}
-details[open] summary::after{content:"–"}
-details p{margin:0 0 24px;color:var(--body);max-width:62ch}
+summary::after{content:"+";position:absolute;right:6px;top:18px;font:400 28px/1 var(--sans);color:var(--ember);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:0 0 22px;color:#3a4f59;max-width:70ch}
 
-/* join */
-.join{background:var(--text);color:var(--bg)}
-.join .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,96px);align-items:end}
-.join .eyebrow{color:#a9b4b7}
-.join p{color:#d8d4cd}
-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
-form label{display:grid;gap:6px;font-size:14px;color:#c9c5be}
-form .full{grid-column:1/-1}
-input,select{font:300 17px var(--sans);min-height:50px;padding:0 14px;border:1px solid #4b5a60;background:transparent;color:var(--bg);border-radius:3px}
+/* ---------- book */
+.book{background:radial-gradient(120% 90% at 80% 110%,rgba(216,81,42,.55),transparent 60%),radial-gradient(90% 80% at 0% 0%,rgba(86,168,214,.25),transparent 60%),var(--ink)}
+.book .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+form{display:grid;gap:14px;background:rgba(11,31,40,.55);padding:28px;border-radius:20px;border:1px solid rgba(242,236,227,.14)}
+label{font-size:15px;font-weight:500;display:grid;gap:6px}
+input,select{font:16px var(--sans);min-height:48px;padding:0 14px;border-radius:12px;border:1px solid rgba(242,236,227,.3);background:rgba(242,236,227,.06);color:var(--bone)}
 select option{color:#111}
-form .button{background:var(--bg);color:var(--text);justify-self:start}
-form .button:hover{background:#fff}
-#formMsg{grid-column:1/-1;margin:0;font-size:15px;min-height:1.4em;color:#cfe3ee}
-@media(max-width:820px){.join .wrap,form{grid-template-columns:minmax(0,1fr)}}
+#formMsg{margin:0;font-size:15px;min-height:1.4em;color:var(--frost)}
+@media(max-width:820px){.book .wrap{grid-template-columns:minmax(0,1fr)}}
 
-footer{padding:64px 0 36px;font-size:15px}
-footer .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:32px;align-items:flex-start;margin-bottom:40px}
-footer img{width:min(230px,70vw)}
-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-footer a{text-decoration:none}
-footer a:hover{color:var(--ember)}
-.legal{border-top:1px solid var(--line);padding-top:22px;font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
-.credits{font-size:12px;color:var(--muted);margin-top:14px;line-height:1.6}
+/* ---------- footer */
+footer{background:var(--night);padding:72px 0 40px;font-size:15px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:40px}
+footer img{width:min(320px,100%);height:auto}
+footer h4{font:600 14px/1 var(--sans);letter-spacing:.06em;margin:0 0 14px;color:var(--glacier)}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+footer a{text-decoration:none;opacity:.8}
+footer a:hover{opacity:1;color:var(--flame)}
+.credits{grid-column:1/-1;margin:0;font-size:12px;opacity:.55}
 .credits a{text-decoration:underline}
+.legal{grid-column:1/-1;border-top:1px solid rgba(242,236,227,.12);padding-top:24px;opacity:.6;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+@media(max-width:760px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
 
-/* logo review switcher (remove after the customer picks) */
-.review{position:fixed;right:16px;bottom:16px;z-index:30;display:flex;align-items:center;gap:4px;padding:6px 6px 6px 14px;background:#fff;border:1px solid var(--line);border-radius:4px;font-size:13px;box-shadow:0 6px 20px rgba(30,43,48,.12)}
-.review button{font:400 14px var(--sans);min-width:38px;min-height:36px;border:0;border-radius:3px;background:transparent;color:var(--text);cursor:pointer}
-.review button[aria-pressed=true]{background:var(--text);color:var(--bg)}
-.review a{padding:0 8px;color:var(--muted)}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* ---------- logo concept switcher (review only) */
+.review{position:fixed;left:16px;bottom:16px;z-index:30;display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:8px 8px 8px 16px;border-radius:999px;background:rgba(242,236,227,.96);color:var(--ink);box-shadow:0 10px 30px rgba(0,0,0,.35);font-size:14px;font-weight:600;max-width:calc(100vw - 32px)}
+.review button{font:600 14px var(--sans);min-width:44px;min-height:40px;border-radius:999px;border:0;background:transparent;color:var(--ink);cursor:pointer}
+.review button[aria-pressed=true]{background:var(--ink);color:var(--bone)}
+.review a{padding:0 10px;color:var(--deep)}
+.review .x{min-width:36px;opacity:.6}
+@media(max-width:520px){.review{flex-wrap:nowrap;gap:2px;padding:6px 6px 6px 12px;font-size:13px}.review button{min-width:36px}.review>span:first-child{display:none}.review a{padding:0 6px}}
+
+.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+
 <header class="nav" id="nav">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="Hearth &amp; Flow home"><img id="navLogo" src="assets/logos/E_Emblem/HearthAndFlow_Emblem_Wordmark_Color.svg" alt="Hearth &amp; Flow" width="180" height="28"></a>
+    <a class="brand" href="#top" aria-label="Hearth &amp; Flow home"><img id="navLogo" src="assets/logos/E_Emblem/HearthAndFlow_Emblem_Wordmark_Reverse.svg" alt="Hearth &amp; Flow"></a>
     <ul>
-      <li><a href="#how">How it works</a></li>
+      <li><a href="#ritual">How it works</a></li>
+      <li><a href="#aufguss">Guided sessions</a></li>
       <li><a href="#sessions">Sessions</a></li>
       <li><a href="#where">Where</a></li>
       <li><a href="#faq">FAQ</a></li>
-      <li><a class="link" href="#join">Join the list</a></li>
     </ul>
+    <a class="btn btn-fire" href="#book">Get tickets</a>
   </div>
 </header>
 
 <main id="top">
-<section class="hero">
-  <div class="wrap">
-    <div>
-      <p class="eyebrow">Sauna &amp; cold plunge · Lake Michigan</p>
-      <h1>A wood-fired sauna on the shore of Lake Michigan.</h1>
-      <p class="intro">Warm up in the sauna, cool off in the lake, and rest by the water. Guided sessions for small groups, in a mobile sauna that comes to the beach.</p>
-      <div class="actions">
-        <a class="button" href="#sessions">See sessions</a>
-        <a class="link" href="#how">How it works</a>
+<section class="hero" aria-label="Hearth and Flow">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="kicker">Sauna &amp; cold plunge · Lake Michigan</p>
+      <h1>A wood-fired sauna <em>on the shore of Lake Michigan.</em></h1>
+      <p class="lede">Warm up in the sauna, cool off in the lake, and rest by the water. Guided sessions for small groups, in a mobile sauna that comes to the beach.</p>
+      <div class="cta">
+        <a class="btn btn-fire" href="#sessions">See sessions</a>
+        <a class="btn btn-ghost" href="#ritual">How it works</a>
       </div>
-      <p class="note">New to sauna? You're very welcome. Every session is guided.</p>
+      <p class="meta">New to sauna? You're very welcome. Every session is guided.</p>
     </div>
-    <figure class="photo"><img src="assets/photos/steam-pour.jpg" alt="A sauna host pours water over hot stones and steam rises" width="1800" height="1200"></figure>
+    <div class="hero-art"><img id="heroArt" src="assets/logos/E_Emblem/HearthAndFlow_Emblem_Mark_Reverse.svg" alt="Hearth &amp; Flow emblem: a woman raising a towel in the lake" width="948" height="948"></div>
   </div>
 </section>
 
-<section class="how" id="how">
+<div class="band" aria-hidden="true"><div id="band"></div></div>
+
+<section class="light" id="ritual">
   <div class="wrap">
-    <div class="head">
-      <div><p class="eyebrow">How it works</p><h2>Heat, cool down, rest. Then again.</h2></div>
-      <p class="body">That's the whole idea. A session is about ninety minutes, and you can go at whatever pace feels good to you.</p>
+    <div class="head reveal">
+      <h2>Heat, cool down, rest. Then again.</h2>
+      <p class="lede">That's the whole idea. A session is about ninety minutes, and you can go at whatever pace feels good to you.</p>
     </div>
-    <ol class="steps">
-      <li><span class="n" style="color:var(--ember)">01</span><h3>Warm up</h3><p>Ten to fifteen minutes in the wood-fired sauna. Sit higher for more heat, lower for less.</p></li>
-      <li><span class="n" style="color:#B27556">02</span><h3>Cool down</h3><p>Walk into Lake Michigan or step into the cold plunge tub. A quick dip is plenty.</p></li>
-      <li><span class="n" style="color:#7E8F98">03</span><h3>Rest</h3><p>Wrap up in a towel, sit by the water and let your body settle.</p></li>
-      <li><span class="n" style="color:var(--glacier)">04</span><h3>Repeat</h3><p>Most people do two or three rounds. Stop whenever you've had enough.</p></li>
-    </ol>
+    <div class="track" aria-hidden="true"></div>
+    <div class="steps" id="steps"></div>
+    <p class="note">New to sauna? Start with shorter rounds, drink water, and step out whenever you like. The cold plunge is always optional.</p>
   </div>
 </section>
 
-<section id="why">
-  <div class="wrap">
-    <div class="head">
-      <div><p class="eyebrow">Why sauna</p><h2>Good for the body, quiet for the mind.</h2></div>
-      <p class="body">People have used sauna and cold water to relax and recover for centuries. Here's what you'll feel.</p>
-    </div>
-    <div class="pair">
-      <div style="--c:var(--ember)">
-        <figure class="photo"><img src="assets/photos/wood-stove.jpg" alt="Glowing coals in a wood-burning sauna stove" width="1800" height="1208" loading="lazy"></figure>
-        <h3>The heat</h3>
-        <p>Warmth sinks into tired muscles, your breathing slows and your shoulders drop. It's hard to think about your to-do list in there.</p>
-      </div>
-      <div style="--c:var(--glacier)">
-        <figure class="photo"><img src="assets/photos/cold-plunge-winter.jpg" alt="Three swimmers walk through snow toward a cold plunge in a frozen lake" width="1800" height="1202" loading="lazy"></figure>
-        <h3>The cold</h3>
-        <p>A cold dip after the heat wakes everything up. Afterwards most people feel clear-headed, calm and pleasantly warm.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="guided">
-  <div class="wrap split">
-    <figure class="photo"><img src="assets/photos/sauna-master.jpg" alt="A sauna host in a red towel pours water onto the stove in a dark wooden sauna" width="1800" height="1200" loading="lazy"></figure>
-    <div>
-      <p class="eyebrow">Guided sessions</p>
+<section class="dark" id="aufguss">
+  <div class="wrap explain">
+    <div class="reveal">
+      <p class="kicker">Guided sessions</p>
       <h2>Someone looks after the heat, so you can switch off.</h2>
-      <p class="body" style="margin-top:22px">Your sauna host tends the fire, keeps an eye on everyone and sets the pace. During each round she pours water scented with essential oils, like eucalyptus, lavender or mint, onto the hot stones, then gently fans the warm air around the room with a towel.</p>
-      <p class="body">This style of guided sauna comes from Germany, where it's called <em>Aufguss</em> (“owf-gooss”). You don't need to know anything about it. Just sit back and breathe.</p>
+      <p class="lede" style="margin-top:24px">Your sauna host tends the fire, keeps an eye on everyone and sets the pace. During each round she pours water scented with essential oils, like eucalyptus, lavender or mint, onto the hot stones, then gently fans the warm air around the room with a towel.</p>
+      <p class="lede">This style of guided sauna comes from Germany, where it's called <em>Aufguss</em> (“owf-gooss”). You don't need to know anything about it. Just sit back and breathe.</p>
     </div>
+    <figure class="photo reveal"><img src="assets/photos/sauna-master.jpg" alt="A sauna host in a red towel pours water onto the stove in a dark wooden sauna" width="1800" height="1200" loading="lazy"></figure>
   </div>
 </section>
 
-<section id="sessions">
+<section class="split" aria-label="Why hot and cold">
+  <div class="fire reveal">
+    <h2>The heat.</h2>
+    <p class="lede">Warmth sinks into tired muscles, your breathing slows and your shoulders drop. It's hard to think about your to-do list in there.</p>
+  </div>
+  <div class="ice reveal">
+    <h2>The cold.</h2>
+    <p class="lede">A cold dip after the heat wakes everything up. Afterwards most people feel clear-headed, calm and pleasantly warm.</p>
+  </div>
+</section>
+<div class="safety"><div class="wrap">Sauna and cold water aren't right for everyone. If you're pregnant, or have a heart condition, blood pressure concerns or other health questions, please check with your doctor before booking.</div></div>
+
+<section class="dark" id="sessions">
   <div class="wrap">
-    <div class="head">
-      <div><p class="eyebrow">Sessions &amp; prices</p><h2>Choose a session.</h2></div>
-      <p class="body">Every session includes guided sauna rounds, the cold plunge and time to rest by the water.</p>
+    <div class="head reveal">
+      <h2>Choose a session.</h2>
+      <p class="lede">Every session includes guided sauna rounds, the cold plunge and time to rest by the water.</p>
     </div>
-    <div class="rows">
-      <div class="row"><h3>Shore session<span class="len">About 90 minutes</span></h3><p>Two or three sauna rounds with cool-downs in the lake and time to rest.</p><div class="price">$45</div></div>
-      <div class="row"><h3>Sunset session<span class="len">About 2 hours</span></h3><p>A slower session timed for sunset over the lake.</p><div class="price">$60</div></div>
-      <div class="row"><h3>Private sauna<span class="len">For your group</span></h3><p>The whole sauna for your friends, family, team or event, at your beach or lake house.</p><div class="price">Ask us</div></div>
-    </div>
-    <p class="small">Sample prices. Final prices and times will be confirmed before launch.</p>
-    <div class="dates">
-      <p><strong>Upcoming dates</strong> <span class="muted">· The first sessions will be announced to the mailing list.</span></p>
-      <a class="link" href="#join">Join the list</a>
-    </div>
+    <div class="tickets" id="tickets"></div>
+    <p class="sample">Sample prices. Final prices and times will be confirmed before launch.</p>
   </div>
 </section>
 
 <section class="where" id="where">
-  <div class="wrap split">
-    <figure class="photo"><img src="assets/photos/holland-beach-sunset.jpg" alt="Sunset over the waves at Holland Beach on Lake Michigan" width="1440" height="1800" loading="lazy"></figure>
-    <div>
-      <p class="eyebrow">Where</p>
+  <div class="wrap">
+    <div class="head reveal">
       <h2>On the beach, by the water.</h2>
-      <p class="body" style="margin-top:22px">Hearth &amp; Flow is a mobile sauna. We bring the sauna tent, the wood stove and the cold plunge to the shores of Lake Michigan, so you can walk straight from the heat into the lake.</p>
-      <ul>
-        <li>Public sessions at Lake Michigan beaches</li>
-        <li>Private sessions at your home, beach or event</li>
-        <li>The exact location is sent when you book</li>
-      </ul>
+      <p class="lede">Hearth &amp; Flow is a mobile sauna. We bring the sauna tent, the wood stove and the cold plunge to the shores of Lake Michigan, so you can walk straight from the heat into the lake.</p>
     </div>
+    <div class="places" id="places"></div>
   </div>
+  <div class="wrap"><figure class="beach reveal"><img src="assets/photos/holland-beach-sunset.jpg" alt="Sunset over the waves at Holland Beach on Lake Michigan" width="1440" height="1800" loading="lazy"></figure></div>
 </section>
 
-<section class="know" id="know">
+<section class="light" id="faq">
   <div class="wrap">
-    <div class="head"><div><p class="eyebrow">Good to know</p><h2>Before you come.</h2></div><p></p></div>
-    <div class="cols">
-      <div>
-        <h3>What to bring</h3>
-        <ul><li>A swimsuit</li><li>Sandals or slides</li><li>A water bottle</li><li>A warm layer or robe for between rounds</li><li>Two towels</li></ul>
-      </div>
-      <div>
-        <h3>First time?</h3>
-        <ul><li>Eat lightly and drink water beforehand</li><li>Start with shorter rounds</li><li>The cold plunge is always optional</li><li>Step out any time, no explanation needed</li><li>Ask us anything on the day</li></ul>
-      </div>
-    </div>
-    <p class="care">Sauna and cold water aren't right for everyone. If you're pregnant, or have a heart condition, blood pressure concerns or other health questions, please check with your doctor before booking.</p>
+    <div class="head reveal"><h2>Good to know.</h2></div>
+    <div class="faq" id="faqList"></div>
   </div>
 </section>
 
-<section id="faq">
-  <div class="wrap faq">
-    <div><p class="eyebrow">Questions</p><h2>Asked often.</h2></div>
-    <div id="faqList"></div>
-  </div>
-</section>
-
-<section class="join" id="join">
+<section class="book" id="book">
   <div class="wrap">
-    <div>
-      <p class="eyebrow">Mailing list</p>
+    <div class="reveal">
       <h2>Hear about new dates first.</h2>
-      <p style="margin-top:20px;max-width:40ch">A short email when new sessions open. Nothing else.</p>
+      <p class="lede" style="margin-top:20px">A short email when new sessions open. Nothing else.</p>
     </div>
-    <form id="joinForm" novalidate>
+    <form id="joinForm" class="reveal" novalidate>
       <label>Name<input id="f-name" name="name" autocomplete="name" required></label>
       <label>Email<input id="f-email" name="email" type="email" autocomplete="email" required></label>
-      <label class="full">Interested in
+      <label>I'm interested in
         <select id="f-interest" name="interest">
           <option>Public beach sessions</option>
           <option>Sunset sessions</option>
@@ -329,7 +302,7 @@ footer a:hover{color:var(--ember)}
           <option>An event or retreat</option>
         </select>
       </label>
-      <button class="button" type="submit">Join the list</button>
+      <button class="btn btn-fire" type="submit">Join the list</button>
       <p id="formMsg" role="status"></p>
     </form>
   </div>
@@ -338,18 +311,25 @@ footer a:hover{color:var(--ember)}
 
 <footer>
   <div class="wrap">
-    <div class="top">
-      <img id="footLogo" src="assets/logos/E_Emblem/HearthAndFlow_Emblem_WordmarkTagline_Color.svg" alt="Hearth &amp; Flow" width="230" height="60">
-      <ul><li><a href="#how">How it works</a></li><li><a href="#sessions">Sessions</a></li><li><a href="#where">Where</a></li><li><a href="#faq">FAQ</a></li></ul>
-      <ul><li>Lake Michigan shoreline</li><li><a href="#join">Join the list</a></li><li><a href="logos.html">Logo concepts</a></li></ul>
+    <div><img id="footLogo" src="assets/logos/E_Emblem/HearthAndFlow_Emblem_Stacked_Reverse.svg" alt="Hearth &amp; Flow"></div>
+    <div>
+      <h4>Explore</h4>
+      <ul><li><a href="#ritual">How it works</a></li><li><a href="#aufguss">Guided sessions</a></li><li><a href="#sessions">Sessions</a></li><li><a href="#faq">FAQ</a></li></ul>
     </div>
+    <div>
+      <h4>Find us</h4>
+      <ul><li>Mobile sauna on the shores of Lake Michigan</li><li><a href="#book">Join the list for dates</a></li><li><a href="logos.html">Logo concepts</a></li></ul>
+    </div>
+    <p class="credits">Photos: <a href="https://commons.wikimedia.org/wiki/File:Sauna_steam_is_called_leil.jpg" rel="noopener">sauna host</a> by Estoniansaunas · <a href="https://commons.wikimedia.org/wiki/File:Sunset_at_Holland_Beach,_Michigan.jpg" rel="noopener">Holland Beach</a> by Matthew T Rader · <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>, via Wikimedia Commons.</p>
     <div class="legal"><span>© 2026 Hearth &amp; Flow</span><span>Sauna &amp; cold plunge · Lake Michigan</span></div>
-    <p class="credits" id="credits"></p>
   </div>
 </footer>
 
 <div class="review" id="review" aria-label="Logo concept preview">
-  <span>Logo</span><span id="reviewBtns"></span><a href="logos.html">Compare</a>
+  <span>Logo</span>
+  <span id="reviewBtns"></span>
+  <a href="logos.html">Compare</a>
+  <button class="x" id="reviewClose" aria-label="Hide logo switcher">✕</button>
 </div>
 
 <script src="assets/logos.js"></script>
@@ -357,10 +337,50 @@ footer a:hover{color:var(--ember)}
 {
   // Contact form: set this to the business inbox to open a pre-filled email on submit.
   const BOOKING_EMAIL = '';
+
   const $ = s => document.querySelector(s);
+
+  // ---------- content
+  const steps = [
+    { t: 'Warm up', d: 'Ten to fifteen minutes in the wood-fired sauna. Sit higher for more heat, lower for less.', m: 'Heat', icon: 'heat' },
+    { t: 'Cool down', d: 'Walk into Lake Michigan or step into the cold plunge tub. A quick dip is plenty.', m: 'Cold', icon: 'ice' },
+    { t: 'Rest', d: 'Wrap up in a towel, sit by the water and let your body settle.', m: 'Rest', icon: 'wave' },
+    { t: 'Repeat', d: 'Most people do two or three rounds. Stop whenever you\'ve had enough.', m: 'Again', icon: 'drop' }
+  ];
+  const icons = {
+    heat: '<path d="M26 48c-9 0-15-6-15-14 0-9 8-12 9-22 6 4 8 9 8 13 2-3 3-6 3-9 6 5 10 11 10 18 0 8-6 14-15 14z" fill="#D8512A"/><path d="M26 46c-4 0-7-3-7-7 0-5 5-7 7-12 3 4 7 7 7 12 0 4-3 7-7 7z" fill="#F2A541"/>',
+    drop: '<path d="M26 6c7 10 14 18 14 27a14 14 0 0 1-28 0c0-9 7-17 14-27z" fill="#F2A541"/><path d="M20 34a6 6 0 0 0 6 6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>',
+    wave: '<path d="M4 30c6-8 12-8 18 0s12 8 18 0 8-6 8-6" stroke="#226E9E" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M4 42c6-8 12-8 18 0s12 8 18 0 8-6 8-6" stroke="#56A8D6" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M14 18c4-5 8-5 12 0" stroke="#D8512A" stroke-width="5" fill="none" stroke-linecap="round"/>',
+    ice: '<rect x="9" y="12" width="20" height="20" rx="4" transform="rotate(-12 19 22)" fill="#B5DDF0"/><rect x="24" y="24" width="20" height="20" rx="4" transform="rotate(14 34 34)" fill="#56A8D6"/>'
+  };
+  $('#steps').innerHTML = steps.map(s => `
+    <article class="step reveal">
+      <svg viewBox="0 0 52 52" aria-hidden="true">${icons[s.icon]}</svg>
+      <h3>${s.t}</h3><p>${s.d}</p><small>${s.m}</small>
+    </article>`).join('');
+
+  const tickets = [
+    { n: 'Shore session', p: '$45', per: 'per person · about 90 minutes', f: ['Two or three sauna rounds', 'Cool-downs in the lake', 'Time to rest by the water'] },
+    { n: 'Sunset session', p: '$60', per: 'per person · about 2 hours', f: ['A slower session', 'Timed for sunset over the lake', 'Sauna rounds and cold plunge'], feature: true },
+    { n: 'Private sauna', p: 'Ask us', per: 'for your group or event', f: ['The whole sauna for your group', 'Friends, family, teams or events', 'At your beach or lake house'] }
+  ];
+  $('#tickets').innerHTML = tickets.map(t => `
+    <article class="ticket reveal${t.feature ? ' feature' : ''}">
+      <h3>${t.n}</h3><div class="price">${t.p}</div><div class="per">${t.per}</div>
+      <ul>${t.f.map(x => `<li>${x}</li>`).join('')}</ul>
+      <a class="btn ${t.feature ? 'btn-fire' : 'btn-ghost'}" href="#book">${t.p === 'Ask us' ? 'Ask us' : 'Join the list'}</a>
+    </article>`).join('');
+
+  const places = [
+    { t: 'Public sessions', d: 'Book a spot at a Lake Michigan beach and walk from the sauna straight into the lake.' },
+    { t: 'Private sessions', d: 'The whole sauna for your group, at your home, beach or lake house.' },
+    { t: 'Events', d: 'Retreats, team days, birthdays and weddings. The exact location is sent when you book.' }
+  ];
+  $('#places').innerHTML = places.map(p => `<div class="place reveal"><h3>${p.t}</h3><p>${p.d}</p></div>`).join('');
 
   const faqs = [
     ['I have never done sauna before. Is that OK?', 'Absolutely. Every session is guided, and we will explain everything before you start.'],
+    ['What should I bring?', 'A swimsuit, two towels, sandals or slides, a water bottle, and a warm layer or robe for between rounds.'],
     ['Do I have to go in the lake?', 'No. The lake, the plunge tub, or just cool air on the beach are all fine. Go at your own pace.'],
     ['How hot does it get?', 'Warm to hot, depending on where you sit. The top bench is hottest. Sit lower for gentler heat, and step out whenever you like.'],
     ['What are the scents in the steam?', 'Essential oils mixed into the water we pour on the stones, such as eucalyptus, lavender or mint. Let us know about any scent sensitivities or allergies when you book.'],
@@ -369,21 +389,22 @@ footer a:hover{color:var(--ember)}
   ];
   $('#faqList').innerHTML = faqs.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('');
 
-  // Stock photos (Wikimedia Commons, CC BY-SA 4.0): credit required while they are used.
-  const credits = [
-    ['Sauna steam', 'Estoniansaunas', 'https://commons.wikimedia.org/wiki/File:Leil_in_an_Estonian_smoke_sauna.jpg'],
-    ['Sauna stove', 'Ximonic (Simo Räsänen)', 'https://commons.wikimedia.org/wiki/File:Wood_stove_of_smoke_sauna_of_Kuusij%C3%A4rvi,_Kuninkaanm%C3%A4ki,_Vantaa,_Finland,_2023_April_-_2.jpg'],
-    ['Winter plunge', 'Sonja Lahtinen', 'https://commons.wikimedia.org/wiki/File:Avannolle.jpg'],
-    ['Sauna host', 'Estoniansaunas', 'https://commons.wikimedia.org/wiki/File:Sauna_steam_is_called_leil.jpg'],
-    ['Holland Beach', 'Matthew T Rader', 'https://commons.wikimedia.org/wiki/File:Sunset_at_Holland_Beach,_Michigan.jpg']
-  ];
-  $('#credits').innerHTML = 'Photos: ' + credits.map(([w, by, u]) => `<a href="${u}" rel="noopener">${w}</a> by ${by}`).join(' · ') +
-    ' · <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>, via Wikimedia Commons.';
+  const band = ['Warm up', 'Cool down', 'Rest', 'Repeat', 'Sauna', 'Lake Michigan'];
+  $('#band').innerHTML = [...band, ...band, ...band, ...band].map(w => `<span>${w}</span>`).join('');
 
+  // ---------- nav background on scroll
   const nav = $('#nav');
-  const onScroll = () => nav.classList.toggle('scrolled', scrollY > 10);
+  const onScroll = () => nav.classList.toggle('solid', scrollY > 40);
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
+  // ---------- reveal on scroll
+  document.documentElement.classList.add('js');
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+  reveals.forEach(n => io.observe(n));
+  setTimeout(() => reveals.forEach(n => n.classList.add('in')), 2500); // never leave content hidden
+
+  // ---------- form (static site: no server)
   $('#joinForm').addEventListener('submit', e => {
     e.preventDefault();
     const name = $('#f-name').value.trim(), email = $('#f-email').value.trim(), interest = $('#f-interest').value;
@@ -392,23 +413,26 @@ footer a:hover{color:var(--ember)}
     if (BOOKING_EMAIL) {
       const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nInterested in: ${interest}`);
       location.href = `mailto:${BOOKING_EMAIL}?subject=${encodeURIComponent('Hearth & Flow list')}&body=${body}`;
-      msg.textContent = 'Your email app should open with the details filled in.';
+      msg.textContent = 'Your email app should open with the details filled in. Just hit send.';
     } else {
-      msg.textContent = 'Thank you. Sign-ups open at launch; this preview does not collect details yet.';
+      msg.textContent = 'Thanks! Sign-ups open at launch. This preview site does not collect details yet.';
     }
   });
 
-  // logo review: swap every logo on the page, and the heading face to match
+  // ---------- logo concept switcher
   const setLogo = k => {
+    const c = HF.concepts[k];
     document.documentElement.dataset.logo = k;
-    $('#navLogo').src = HF.src(k, 'Wordmark', 'Color');
-    $('#footLogo').src = HF.src(k, 'WordmarkTagline', 'Color');
+    $('#navLogo').src = HF.src(k, c.nav, 'Reverse');
+    $('#footLogo').src = HF.src(k, c.primary, 'Reverse');
+    $('#heroArt').src = HF.src(k, 'Mark', 'Reverse');
     $('#favicon').href = HF.src(k, 'Mark', 'Color');
     document.querySelectorAll('#reviewBtns button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k));
     HF.remember(k);
   };
   $('#reviewBtns').innerHTML = Object.entries(HF.concepts).map(([k, c]) => `<button type="button" data-k="${k}" title="${c.name}" aria-pressed="false">${k}</button>`).join('');
   $('#reviewBtns').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setLogo(b.dataset.k); });
+  $('#reviewClose').addEventListener('click', () => $('#review').remove());
   setLogo(HF.current());
 }
 </script>

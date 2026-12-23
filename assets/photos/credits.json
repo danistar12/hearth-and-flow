@@ -1,19 +1,5 @@
 [
  {
-  "file": "cold-plunge-winter.jpg",
-  "title": "Avannolle.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:Avannolle.jpg",
-  "license": "CC BY-SA 4.0",
-  "artist": "valokuvaaja Sonja Lahtinen"
- },
- {
-  "file": "steam-pour.jpg",
-  "title": "Leil in an Estonian smoke sauna.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:Leil_in_an_Estonian_smoke_sauna.jpg",
-  "license": "CC BY-SA 4.0",
-  "artist": "Estoniansaunas"
- },
- {
   "file": "sauna-master.jpg",
   "title": "Sauna steam is called leil.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Sauna_steam_is_called_leil.jpg",
@@ -26,12 +12,5 @@
   "page": "https://commons.wikimedia.org/wiki/File:Sunset_at_Holland_Beach,_Michigan.jpg",
   "license": "CC BY-SA 4.0",
   "artist": "Matthew T Rader"
- },
- {
-  "file": "wood-stove.jpg",
-  "title": "Wood stove of smoke sauna of Kuusijärvi, Kuninkaanmäki, Vantaa, Finland, 2023 April - 2.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:Wood_stove_of_smoke_sauna_of_Kuusij%C3%A4rvi,_Kuninkaanm%C3%A4ki,_Vantaa,_Finland,_2023_April_-_2.jpg",
-  "license": "CC BY-SA 4.0",
-  "artist": "Ximonic (Simo Räsänen)"
  }
 ]

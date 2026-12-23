@@ -17,6 +17,6 @@ Static site for Hearth & Flow, an Aufguss sauna and cold plunge experience on th
 The logo files are generated from source in `../Artwork/logo_source` (`python systems.py`, then `python export_to_site.py`).
 
 ## Photos
-`assets/photos/` holds temporary stock photos from Wikimedia Commons (CC BY-SA 4.0, listed in `credits.json`).
+`assets/photos/` holds two temporary stock photos from Wikimedia Commons (CC BY-SA 4.0, listed in `credits.json`).
 They must stay credited (footer) while used. Replace them with the business's own photos before launch,
 then remove the credits line in `index.html`.
