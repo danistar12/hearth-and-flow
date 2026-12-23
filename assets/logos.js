@@ -4,7 +4,7 @@
 window.HF = (() => {
   const DEFAULT = 'E';
   const concepts = {
-    E: { name: 'Emblem', folder: 'E_Emblem', slug: 'Emblem', nav: 'Inline', primary: 'Stacked', mono: 'Espresso',
+    E: { name: 'Emblem', folder: 'E_Emblem', slug: 'Emblem', nav: 'Wordmark', primary: 'Stacked', mono: 'Espresso',
          idea: 'The Aufgussmeister herself, waist-deep in Lake Michigan and raising the towel. The wave of heat she throws turns from flame into ice above her head. The name is set in classic capitals around a woven ampersand: an ember stroke and a glacier stroke, one over and one under.',
          voice: 'Ritual, elegant, spa-grade. Playfair Display capitals with Jost. Also works in a single espresso brown.' },
     F: { name: 'Flowing', folder: 'F_Flowing', slug: 'Flowing', nav: 'Wordmark', primary: 'Stacked', mono: 'Espresso',
