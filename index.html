@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hearth &amp; Flow · Aufguss sauna and cold plunge on Lake Michigan</title>
+<meta name="description" content="Guided Aufguss sauna rituals in a mobile, wood-fired smoke tent on the shores of Lake Michigan, finished with a cold plunge. Fire meets ice.">
+<meta property="og:title" content="Hearth & Flow · Aufguss sauna and cold plunge">
+<meta property="og:description" content="Guided Aufguss sauna rituals in a mobile smoke tent on the shores of Lake Michigan, finished with a cold plunge.">
+<meta name="theme-color" content="#0B1F28">
+<link rel="icon" type="image/svg+xml" href="assets/logos/A_Entwined/HearthAndFlow_Entwined_Mark_Color.svg" id="favicon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#0B1F28; --ink:#112E3B; --lake:#1B4A60; --bone:#F2ECE3; --sand:#E6DCCD;
+  --ember:#D8512A; --flame:#F2A541; --glacier:#56A8D6; --frost:#B5DDF0; --deep:#226E9E;
+  --serif:"Playfair Display", Georgia, serif; --sans:Jost, "Segoe UI", system-ui, sans-serif;
+  --max:1240px; --pad:clamp(18px,4vw,40px);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--night);color:var(--bone);font:17px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.05;margin:0}
+h2{font-size:clamp(34px,5vw,56px)}
+h3{font-size:24px;line-height:1.2}
+p{margin:0 0 1em}
+em{font-style:italic;font-weight:500}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.lede{font-size:clamp(18px,1.6vw,20px);max-width:58ch}
+.btn{display:inline-flex;align-items:center;gap:.5em;min-height:48px;padding:0 26px;border-radius:999px;font:600 16px/1 var(--sans);text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .2s,background .2s,color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--flame);outline-offset:3px}
+.btn-fire{background:var(--ember);color:#fff}
+.btn-fire:hover{background:#c2441f}
+.btn-ghost{border-color:currentColor}
+
+/* ---------- nav */
+.nav{position:fixed;inset:0 0 auto;z-index:20;transition:background .3s,box-shadow .3s}
+.nav.solid{background:rgba(11,31,40,.92);backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(242,236,227,.08)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:76px}
+.nav .brand img{height:44px;width:auto}
+.nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;font-weight:500}
+.nav ul a{text-decoration:none;opacity:.85}
+.nav ul a:hover{opacity:1;color:var(--flame)}
+.nav .btn{min-height:44px;padding:0 20px}
+@media(max-width:900px){.nav ul{display:none}}
+@media(max-width:520px){.nav .brand img{height:34px}.nav .btn{min-height:40px;padding:0 16px;font-size:15px}}
+
+/* ---------- hero */
+.hero{position:relative;min-height:clamp(700px,100svh,1150px);display:flex;align-items:flex-start;overflow:hidden;background:#071822}
+.scene{position:absolute;inset:0;width:100%;height:100%}
+.hero::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(6,22,32,.6),rgba(6,22,32,.25) 45%,transparent 65%);pointer-events:none}
+.hero h1,.hero .lede{text-shadow:0 2px 24px rgba(6,22,32,.55)}
+.hero-copy{position:relative;z-index:2;padding-top:clamp(130px,18vh,190px);padding-bottom:40px;width:100%}
+.hero h1{font-size:clamp(46px,7.4vw,104px);max-width:9.5ch;letter-spacing:-.01em}
+.hero h1 em{color:var(--frost)}
+.hero .lede{margin:24px 0 32px;max-width:44ch;color:#e9e1d4}
+.hero .cta{display:flex;flex-wrap:wrap;gap:14px}
+.hero .meta{margin-top:28px;font-size:15px;opacity:.75}
+@media(max-width:700px){.hero-copy{padding-top:110px}}
+
+.steam circle{transform-box:fill-box;transform-origin:center;animation:rise 9s linear infinite;opacity:0}
+@keyframes rise{0%{transform:translate(0,0) scale(.6);opacity:0}15%{opacity:.55}100%{transform:translate(var(--dx,20px),-260px) scale(2.4);opacity:0}}
+.glint{animation:glint 4s ease-in-out infinite}
+@keyframes glint{0%,100%{opacity:.25}50%{opacity:1}}
+.door{animation:flicker 3.5s ease-in-out infinite}
+@keyframes flicker{0%,100%{opacity:1}45%{opacity:.86}55%{opacity:.95}}
+
+/* ---------- marquee */
+.band{background:var(--ember);color:#fff;overflow:hidden;white-space:nowrap;font:500 clamp(20px,2.4vw,28px)/1 var(--serif);font-style:italic}
+.band div{display:inline-flex;gap:40px;padding:18px 0;animation:slide 38s linear infinite}
+.band span::after{content:"✦";font-style:normal;font-size:.6em;margin-left:40px;opacity:.8;vertical-align:middle}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* ---------- ritual */
+.light{background:var(--bone);color:var(--ink)}
+section{padding:clamp(72px,10vw,128px) 0}
+.head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 64px;align-items:end;margin-bottom:56px}
+.head p{margin:0}
+@media(max-width:820px){.head{grid-template-columns:minmax(0,1fr)}}
+.track{height:10px;border-radius:10px;background:linear-gradient(90deg,var(--ember),var(--flame) 30%,#c9b9a4 52%,var(--frost) 72%,var(--glacier));margin-bottom:28px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.step{background:#fff;border-radius:18px;padding:26px 24px 28px;box-shadow:0 1px 0 rgba(17,46,59,.06)}
+.step svg{width:52px;height:52px;margin-bottom:18px}
+.step h3{margin-bottom:10px}
+.step p{margin:0;color:#3a4f59}
+.step small{display:block;margin-top:16px;font-weight:600;color:var(--deep);font-size:14px}
+.step:nth-child(-n+2) small{color:var(--ember)}
+@media(max-width:1000px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.steps{grid-template-columns:minmax(0,1fr)}}
+.note{margin-top:28px;font-size:15px;color:#4c5f68}
+
+/* ---------- aufguss explainer */
+.dark{background:var(--ink)}
+.explain{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.word{font:italic 500 clamp(64px,11vw,148px)/1.1 var(--serif);color:var(--flame);margin:0 0 12px}
+.say{font-size:20px;opacity:.85;margin-bottom:30px}
+.oils{display:grid;gap:14px}
+.oil{display:grid;grid-template-columns:64px minmax(0,1fr);gap:18px;align-items:center;padding:18px;border-radius:16px;background:rgba(242,236,227,.06)}
+.oil i{width:64px;height:64px;border-radius:50%;display:block}
+.oil b{display:block;font:600 20px/1.2 var(--serif)}
+.oil span{opacity:.8;font-size:16px}
+@media(max-width:820px){.explain{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- fire | ice */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:0}
+.split > div{padding:clamp(64px,9vw,120px) max(var(--pad),calc((100vw - var(--max))/2 + var(--pad)))}
+.split .fire{background:var(--ember);color:#fff;padding-right:clamp(28px,5vw,64px)}
+.split .ice{background:var(--frost);color:var(--ink);padding-left:clamp(28px,5vw,64px)}
+.split h2{margin-bottom:20px}
+.split ul{margin:24px 0 0;padding:0;list-style:none;display:grid;gap:12px}
+.split li{padding-left:28px;position:relative}
+.split li::before{content:"";position:absolute;left:0;top:.62em;width:14px;height:2px;background:currentColor}
+@media(max-width:760px){.split{grid-template-columns:minmax(0,1fr)}.split .fire,.split .ice{padding-left:var(--pad);padding-right:var(--pad)}}
+.safety{background:var(--bone);color:var(--ink);padding:22px 0;font-size:15px}
+
+/* ---------- tickets */
+.tickets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.ticket{border-radius:20px;padding:30px 28px;background:rgba(242,236,227,.05);border:1px solid rgba(242,236,227,.14);display:flex;flex-direction:column}
+.ticket.feature{background:linear-gradient(160deg,#1d4a5f,#112E3B 70%);border-color:rgba(86,168,214,.5)}
+.ticket h3{font-size:28px}
+.ticket .price{font:600 44px/1 var(--serif);margin:18px 0 4px;color:var(--flame)}
+.ticket .per{font-size:15px;opacity:.7;margin-bottom:18px}
+.ticket ul{padding:0;margin:0 0 26px;list-style:none;display:grid;gap:8px;flex:1}
+.ticket li::before{content:"— ";color:var(--glacier)}
+@media(max-width:900px){.tickets{grid-template-columns:minmax(0,1fr)}}
+.sample{font-size:14px;opacity:.6;margin-top:18px}
+
+/* ---------- where */
+.where{background:var(--night);position:relative;overflow:hidden}
+.places{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:8px}
+.place{border-top:2px solid var(--glacier);padding-top:20px}
+.place h3{margin-bottom:8px}
+.place p{opacity:.8;margin:0}
+@media(max-width:820px){.places{grid-template-columns:minmax(0,1fr)}}
+.lakeline{display:block;width:100%;height:120px;margin-top:64px}
+
+/* ---------- faq */
+.faq{max-width:860px}
+details{border-bottom:1px solid rgba(17,46,59,.18)}
+summary{cursor:pointer;list-style:none;padding:22px 40px 22px 0;position:relative;font:600 21px/1.3 var(--serif)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:6px;top:18px;font:400 28px/1 var(--sans);color:var(--ember);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:0 0 22px;color:#3a4f59;max-width:70ch}
+
+/* ---------- book */
+.book{background:radial-gradient(120% 90% at 80% 110%,rgba(216,81,42,.55),transparent 60%),radial-gradient(90% 80% at 0% 0%,rgba(86,168,214,.25),transparent 60%),var(--ink)}
+.book .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+form{display:grid;gap:14px;background:rgba(11,31,40,.55);padding:28px;border-radius:20px;border:1px solid rgba(242,236,227,.14)}
+label{font-size:15px;font-weight:500;display:grid;gap:6px}
+input,select{font:16px var(--sans);min-height:48px;padding:0 14px;border-radius:12px;border:1px solid rgba(242,236,227,.3);background:rgba(242,236,227,.06);color:var(--bone)}
+select option{color:#111}
+#formMsg{margin:0;font-size:15px;min-height:1.4em;color:var(--frost)}
+@media(max-width:820px){.book .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- footer */
+footer{background:var(--night);padding:72px 0 40px;font-size:15px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:40px}
+footer img{width:min(320px,100%);height:auto}
+footer h4{font:600 14px/1 var(--sans);letter-spacing:.06em;margin:0 0 14px;color:var(--glacier)}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+footer a{text-decoration:none;opacity:.8}
+footer a:hover{opacity:1;color:var(--flame)}
+.legal{grid-column:1/-1;border-top:1px solid rgba(242,236,227,.12);padding-top:24px;opacity:.6;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+@media(max-width:760px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- logo concept switcher (review only) */
+.review{position:fixed;left:16px;bottom:16px;z-index:30;display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:8px 8px 8px 16px;border-radius:999px;background:rgba(242,236,227,.96);color:var(--ink);box-shadow:0 10px 30px rgba(0,0,0,.35);font-size:14px;font-weight:600;max-width:calc(100vw - 32px)}
+.review button{font:600 14px var(--sans);min-width:44px;min-height:40px;border-radius:999px;border:0;background:transparent;color:var(--ink);cursor:pointer}
+.review button[aria-pressed=true]{background:var(--ink);color:var(--bone)}
+.review a{padding:0 10px;color:var(--deep)}
+.review .x{min-width:36px;opacity:.6}
+@media(max-width:520px){.review{flex-wrap:nowrap;gap:2px;padding:6px 6px 6px 12px;font-size:13px}.review button{min-width:36px}.review>span:first-child{display:none}.review a{padding:0 6px}}
+
+.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .reveal{opacity:1;transform:none}.steam circle{opacity:.35}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Hearth &amp; Flow home"><img id="navLogo" src="assets/logos/A_Entwined/HearthAndFlow_Entwined_Inline_Reverse.svg" alt="Hearth &amp; Flow"></a>
+    <ul>
+      <li><a href="#ritual">The ritual</a></li>
+      <li><a href="#aufguss">Aufguss</a></li>
+      <li><a href="#sessions">Sessions</a></li>
+      <li><a href="#where">Where</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <a class="btn btn-fire" href="#book">Get tickets</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" aria-label="Hearth and Flow">
+  <svg class="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#061620"/><stop offset=".55" stop-color="#10303f"/>
+        <stop offset=".8" stop-color="#24404f"/><stop offset=".9" stop-color="#4a4b55"/>
+        <stop offset=".97" stop-color="#9a5e45"/>
+      </linearGradient>
+      <radialGradient id="sunglow" cx="1330" cy="680" r="620" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#F2A541" stop-opacity=".75"/><stop offset=".35" stop-color="#D8512A" stop-opacity=".35"/><stop offset="1" stop-color="#D8512A" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD58A"/><stop offset="1" stop-color="#E86A2E"/></linearGradient>
+      <linearGradient id="lake" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#2a5a6e"/><stop offset=".25" stop-color="#173f52"/><stop offset="1" stop-color="#081a22"/>
+      </linearGradient>
+      <radialGradient id="doorglow" cx=".5" cy=".85" r=".9">
+        <stop offset="0" stop-color="#FFE3A3"/><stop offset=".45" stop-color="#F2A541"/><stop offset="1" stop-color="#D8512A"/>
+      </radialGradient>
+      <radialGradient id="spill" cx=".5" cy=".5" r=".5">
+        <stop offset="0" stop-color="#F2A541" stop-opacity=".55"/><stop offset="1" stop-color="#F2A541" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="tub" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1a2f38"/><stop offset=".5" stop-color="#2c4652"/><stop offset="1" stop-color="#14252d"/></linearGradient>
+      <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
+      <filter id="haze" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="22"/></filter>
+    </defs>
+
+    <rect width="1600" height="720" fill="url(#sky)"/>
+    <g id="stars" fill="#F2ECE3"></g>
+    <rect width="1600" height="900" fill="url(#sunglow)"/>
+    <g transform="translate(0 70)">
+    <circle cx="1330" cy="612" r="118" fill="url(#sun)"/>
+    <!-- far shore -->
+    <path d="M0 606 C120 590 210 584 330 596 C420 604 470 590 560 598 L640 606 L0 612Z" fill="#0f2b37" opacity=".85"/>
+    <path d="M1460 604 C1510 596 1560 594 1600 596 L1600 612 L1440 612Z" fill="#0f2b37" opacity=".7"/>
+    <!-- lake -->
+    <rect y="606" width="1600" height="300" fill="url(#lake)"/>
+    <g id="glints"></g>
+    <!-- beach -->
+    <path d="M0 900 L0 690 C220 676 520 684 760 700 C980 716 1180 760 1340 820 C1420 850 1470 880 1500 900Z" fill="#0a1d25"/>
+    <path d="M0 720 C260 706 560 714 800 732 C960 746 1100 770 1220 800" fill="none" stroke="#163340" stroke-width="2" opacity=".7"/>
+    <!-- dune grass -->
+    <g stroke="#14313d" stroke-width="3" stroke-linecap="round" fill="none">
+      <path d="M90 700 q6 -40 22 -64"/><path d="M100 700 q-4 -36 -22 -54"/><path d="M108 700 q10 -30 34 -44"/>
+      <path d="M1330 836 q6 -34 20 -54"/><path d="M1340 836 q-2 -30 -18 -46"/>
+    </g>
+
+    <!-- smoke tent -->
+    <g transform="translate(200 0)">
+    <ellipse cx="660" cy="730" rx="230" ry="26" fill="url(#spill)"/>
+    <path d="M500 728 C548 640 610 520 656 452 C700 520 766 640 822 736 Z" fill="#0f2731"/>
+    <path d="M656 452 L600 728 M656 452 L716 733 M656 452 L548 726 M656 452 L770 735" stroke="#1d3f4d" stroke-width="2" opacity=".8"/>
+    <path class="door" d="M612 730 C614 660 634 618 660 606 C686 618 704 660 708 733 Z" fill="url(#doorglow)"/>
+    <path d="M660 606 C640 640 632 690 630 730" stroke="#b2421f" stroke-width="2" fill="none" opacity=".5"/>
+    <rect x="690" y="430" width="12" height="70" rx="2" fill="#30444d" transform="rotate(8 696 465)"/>
+    <g class="steam" filter="url(#soft)" fill="#cfd8da" id="chimney"></g>
+    <g class="steam" filter="url(#haze)" fill="#F2ECE3" id="doorsteam"></g>
+    </g>
+
+    <!-- footsteps to the plunge -->
+    <g fill="#1f3f4c" transform="translate(230 -6)">
+      <ellipse cx="740" cy="760" rx="6" ry="3"/><ellipse cx="772" cy="770" rx="6" ry="3"/><ellipse cx="806" cy="778" rx="6" ry="3"/><ellipse cx="838" cy="789" rx="6" ry="3"/><ellipse cx="872" cy="796" rx="6" ry="3"/>
+    </g>
+    <!-- cold plunge tub -->
+    <g transform="translate(1170 742)">
+      <ellipse cx="0" cy="82" rx="118" ry="16" fill="#061319" opacity=".6"/>
+      <path d="M-104 0 L-96 78 Q0 98 96 78 L104 0 Z" fill="url(#tub)"/>
+      <path d="M-101 24 Q0 40 101 24 M-98 58 Q0 74 98 58" stroke="#5c6f77" stroke-width="5" fill="none"/>
+      <ellipse cx="0" cy="0" rx="104" ry="18" fill="#3d5965"/>
+      <ellipse cx="0" cy="1" rx="94" ry="13" fill="#56A8D6"/>
+      <g fill="#E6F5FC" stroke="#B5DDF0" stroke-width="1.5">
+        <path d="M-50 -4 l18 -6 l10 10 l-16 6z"/><path d="M8 -6 l16 -4 l8 9 l-18 5z"/><path d="M40 2 l14 -5 l9 8 l-14 4z"/><path d="M-20 4 l12 -4 l7 6 l-12 3z"/>
+      </g>
+    </g>
+    <g class="steam" filter="url(#haze)" fill="#B5DDF0" id="tubmist"></g>
+    </g>
+  </svg>
+
+  <div class="wrap hero-copy">
+    <h1>Where fire meets <em>ice.</em></h1>
+    <p class="lede">Guided Aufguss sauna rituals in a wood-fired smoke tent on the shores of Lake Michigan. Breathe in the infusion, feel the wave of heat, then walk straight into the lake.</p>
+    <div class="cta">
+      <a class="btn btn-fire" href="#book">Get tickets</a>
+      <a class="btn btn-ghost" href="#ritual">How it works</a>
+    </div>
+    <p class="meta">Mobile sauna · Public pop-ups and private events · Lake Michigan shoreline</p>
+  </div>
+</section>
+
+<div class="band" aria-hidden="true"><div id="band"></div></div>
+
+<section class="light" id="ritual">
+  <div class="wrap">
+    <div class="head reveal">
+      <h2>The ritual moves from fire to ice.</h2>
+      <p class="lede">Every round follows the same arc: build the heat, release the infusion, ride the wave, then shock it all away in cold water. Rest, breathe, and go again.</p>
+    </div>
+    <div class="track" aria-hidden="true"></div>
+    <div class="steps" id="steps"></div>
+    <p class="note">Each Aufguss round runs about 11–15 minutes. You can sit lower for gentler heat and step out whenever you need to.</p>
+  </div>
+</section>
+
+<section class="dark" id="aufguss">
+  <div class="wrap explain">
+    <div class="reveal">
+      <p class="word">Aufguss</p>
+      <p class="say">Say it “owf-gooss”: German for <em>infusion</em>.</p>
+      <p class="lede">Aufguss began in German-speaking Europe as a way to refresh stale sauna air, and grew into an art form with its own international championships. A trained Aufgussmeister pours water infused with essential oils over the hot stones, and the steam carries scent and heat through the room.</p>
+      <p class="lede">Then the towel work begins: rhythmic, choreographed waves that push the fragrant heat across every bench. Some sessions are calm and therapeutic, others are full theatre, with music and light. All of them end in the cold.</p>
+    </div>
+    <div class="oils reveal" id="oils" aria-label="Essential oils we pour"></div>
+  </div>
+</section>
+
+<section class="split" aria-label="Why hot and cold">
+  <div class="fire reveal">
+    <h2>The heat lets go.</h2>
+    <p class="lede">The tent fills with wood-fired heat and aromatic steam. Shoulders drop. Breathing slows. Your phone is somewhere far away.</p>
+    <ul><li>Loosens tight muscles</li><li>Slows you down into the moment</li><li>A shared, guided ritual instead of a solo sweat</li></ul>
+  </div>
+  <div class="ice reveal">
+    <h2>The cold wakes up.</h2>
+    <p class="lede">Then Lake Michigan or the plunge tub. A sharp gasp, a rush of clarity, and the warm glow that follows: the feeling people keep coming back for.</p>
+    <ul><li>An instant, full-body reset</li><li>Go at your own pace, from a dip to a full plunge</li><li>Rest in the open air between rounds</li></ul>
+  </div>
+</section>
+<div class="safety"><div class="wrap">Sauna and cold plunge aren't for everyone. If you're pregnant or have a heart condition, blood pressure concerns or other health questions, please check with your doctor before you book.</div></div>
+
+<section class="dark" id="sessions">
+  <div class="wrap">
+    <div class="head reveal">
+      <h2>Pick your session.</h2>
+      <p class="lede">Every ticket includes guided Aufguss rounds with the sauna master, essential-oil infusions, cold-plunge access and time to rest by the water.</p>
+    </div>
+    <div class="tickets" id="tickets"></div>
+    <p class="sample">Sample pricing and session lengths, to be confirmed before launch.</p>
+  </div>
+</section>
+
+<section class="where" id="where">
+  <div class="wrap">
+    <div class="head reveal">
+      <h2>We bring the fire to the shore.</h2>
+      <p class="lede">Hearth &amp; Flow is fully mobile. The smoke tent, the stove, the stones and the plunge travel with us, so the ritual can happen wherever the water is.</p>
+    </div>
+    <div class="places" id="places"></div>
+  </div>
+  <svg class="lakeline" viewBox="0 0 1600 120" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 60 C200 20 400 100 600 60 S1000 20 1200 60 S1500 100 1600 60" stroke="#56A8D6" stroke-width="3" fill="none" opacity=".7"/>
+    <path d="M0 84 C200 44 400 124 600 84 S1000 44 1200 84 S1500 124 1600 84" stroke="#56A8D6" stroke-width="2" fill="none" opacity=".35"/>
+    <path d="M0 36 C200 -4 400 76 600 36 S1000 -4 1200 36 S1500 76 1600 36" stroke="#D8512A" stroke-width="3" fill="none" opacity=".8"/>
+  </svg>
+</section>
+
+<section class="light" id="faq">
+  <div class="wrap">
+    <div class="head reveal"><h2>Good questions.</h2></div>
+    <div class="faq" id="faqList"></div>
+  </div>
+</section>
+
+<section class="book" id="book">
+  <div class="wrap">
+    <div class="reveal">
+      <h2>Be first in the tent.</h2>
+      <p class="lede" style="margin-top:20px">Opening dates, pop-up locations and early tickets go to the list first. Leave your email and we'll tell you when and where the fire is lit.</p>
+    </div>
+    <form id="joinForm" class="reveal" novalidate>
+      <label>Name<input id="f-name" name="name" autocomplete="name" required></label>
+      <label>Email<input id="f-email" name="email" type="email" autocomplete="email" required></label>
+      <label>I'm interested in
+        <select id="f-interest" name="interest">
+          <option>Public shore sessions</option>
+          <option>Sunrise or sunset rituals</option>
+          <option>A private tent for my group</option>
+          <option>An event or retreat booking</option>
+        </select>
+      </label>
+      <button class="btn btn-fire" type="submit">Join the list</button>
+      <p id="formMsg" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><img id="footLogo" src="assets/logos/A_Entwined/HearthAndFlow_Entwined_Stacked_Reverse.svg" alt="Hearth &amp; Flow"></div>
+    <div>
+      <h4>Explore</h4>
+      <ul><li><a href="#ritual">The ritual</a></li><li><a href="#aufguss">What is Aufguss?</a></li><li><a href="#sessions">Sessions</a></li><li><a href="#faq">FAQ</a></li></ul>
+    </div>
+    <div>
+      <h4>Find us</h4>
+      <ul><li>Mobile sauna on the shores of Lake Michigan</li><li><a href="#book">Join the list for dates</a></li><li><a href="logos.html">Logo concepts</a></li></ul>
+    </div>
+    <div class="legal"><span>© 2026 Hearth &amp; Flow</span><span>Aufguss sauna · Cold plunge</span></div>
+  </div>
+</footer>
+
+<div class="review" id="review" aria-label="Logo concept preview">
+  <span>Logo</span>
+  <span id="reviewBtns"></span>
+  <a href="logos.html">Compare</a>
+  <button class="x" id="reviewClose" aria-label="Hide logo switcher">✕</button>
+</div>
+
+<script src="assets/logos.js"></script>
+<script>
+{
+  // Contact form: set this to the business inbox to open a pre-filled email on submit.
+  const BOOKING_EMAIL = '';
+
+  const $ = s => document.querySelector(s);
+
+  // ---------- content
+  const steps = [
+    { t: 'Heat', d: 'Settle onto the cedar benches as the wood stove brings the smoke tent up to temperature.', m: 'Build', icon: 'heat' },
+    { t: 'Infusion', d: 'The Aufgussmeister pours water and essential oils over the stones and over balls of scented ice. The steam blooms.', m: 'Release', icon: 'drop' },
+    { t: 'The wave', d: 'Choreographed towel work drives the hot, fragrant air across the room, one wave at a time.', m: 'Ride it', icon: 'wave' },
+    { t: 'The plunge', d: 'Out into the cold: Lake Michigan or the ice-cold plunge tub. Breathe, rest, and go again.', m: 'Reset', icon: 'ice' }
+  ];
+  const icons = {
+    heat: '<path d="M26 48c-9 0-15-6-15-14 0-9 8-12 9-22 6 4 8 9 8 13 2-3 3-6 3-9 6 5 10 11 10 18 0 8-6 14-15 14z" fill="#D8512A"/><path d="M26 46c-4 0-7-3-7-7 0-5 5-7 7-12 3 4 7 7 7 12 0 4-3 7-7 7z" fill="#F2A541"/>',
+    drop: '<path d="M26 6c7 10 14 18 14 27a14 14 0 0 1-28 0c0-9 7-17 14-27z" fill="#F2A541"/><path d="M20 34a6 6 0 0 0 6 6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>',
+    wave: '<path d="M4 30c6-8 12-8 18 0s12 8 18 0 8-6 8-6" stroke="#226E9E" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M4 42c6-8 12-8 18 0s12 8 18 0 8-6 8-6" stroke="#56A8D6" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M14 18c4-5 8-5 12 0" stroke="#D8512A" stroke-width="5" fill="none" stroke-linecap="round"/>',
+    ice: '<rect x="9" y="12" width="20" height="20" rx="4" transform="rotate(-12 19 22)" fill="#B5DDF0"/><rect x="24" y="24" width="20" height="20" rx="4" transform="rotate(14 34 34)" fill="#56A8D6"/>'
+  };
+  $('#steps').innerHTML = steps.map(s => `
+    <article class="step reveal">
+      <svg viewBox="0 0 52 52" aria-hidden="true">${icons[s.icon]}</svg>
+      <h3>${s.t}</h3><p>${s.d}</p><small>${s.m}</small>
+    </article>`).join('');
+
+  const oils = [
+    { n: 'Eucalyptus', d: 'Clear and open. A cool, bright breath in the heat.', c: 'linear-gradient(135deg,#8fd0c4,#2f8f86)' },
+    { n: 'Peppermint', d: 'Sharp and awake. The tingle that makes the cold feel colder.', c: 'linear-gradient(135deg,#c9f0e0,#56A8D6)' },
+    { n: 'Lavender', d: 'Soft and calm. For the slow rounds at sunset.', c: 'linear-gradient(135deg,#d9c6f0,#8a6cc0)' },
+    { n: 'Seasonal blends', d: 'Birch, citrus, cedar and more, chosen by the Aufgussmeister for the night.', c: 'linear-gradient(135deg,#F2A541,#D8512A)' }
+  ];
+  $('#oils').innerHTML = oils.map(o => `<div class="oil"><i style="background:${o.c}"></i><div><b>${o.n}</b><span>${o.d}</span></div></div>`).join('');
+
+  const tickets = [
+    { n: 'Shore Session', p: '$45', per: 'per person · about 90 minutes', f: ['Two to three guided Aufguss rounds', 'Cold plunge between rounds', 'Tea and rest by the water'] },
+    { n: 'Sunset Ritual', p: '$60', per: 'per person · about 2 hours', f: ['Slow rounds as the sun goes down', 'Signature oil and ice infusions', 'Lake plunge at golden hour'], feature: true },
+    { n: 'Private Tent', p: 'Ask us', per: 'for your group or event', f: ['The whole tent, just for your people', 'Birthdays, teams, retreats and weddings', 'We bring everything to your shoreline'] }
+  ];
+  $('#tickets').innerHTML = tickets.map(t => `
+    <article class="ticket reveal${t.feature ? ' feature' : ''}">
+      <h3>${t.n}</h3><div class="price">${t.p}</div><div class="per">${t.per}</div>
+      <ul>${t.f.map(x => `<li>${x}</li>`).join('')}</ul>
+      <a class="btn ${t.feature ? 'btn-fire' : 'btn-ghost'}" href="#book">${t.p === 'Ask us' ? 'Enquire' : 'Get on the list'}</a>
+    </article>`).join('');
+
+  const places = [
+    { t: 'Shore pop-ups', d: 'Public sessions on Lake Michigan beaches. Buy a ticket, bring a towel, walk from the tent into the lake.' },
+    { t: 'Private rituals', d: 'Book the whole tent for your group, at your lake house, your beach or your backyard.' },
+    { t: 'Events and retreats', d: 'Wellness retreats, festivals, team days and weddings. We set up, fire up, host and pack out.' }
+  ];
+  $('#places').innerHTML = places.map(p => `<div class="place reveal"><h3>${p.t}</h3><p>${p.d}</p></div>`).join('');
+
+  const faqs = [
+    ['What should I bring?', 'A swimsuit, a towel or two, sandals and a water bottle. In the colder months, add a warm robe or a big layer for between rounds.'],
+    ['Do I have to do the cold plunge?', 'No. Go at your own pace: a quick dip, a full plunge or just cool air on the shore. The sauna master will guide you either way.'],
+    ['How hot does it get?', 'Hot, and the heat builds during each infusion. Upper benches are the most intense; sit lower for gentler heat, and step out any time you need to.'],
+    ['What is in the steam?', 'Water infused with essential oils, sometimes poured over balls of scented ice. Tell us about any scent sensitivities or allergies when you book.'],
+    ['Do you run in winter?', 'Sauna culture was made for cold weather, and a winter plunge is unforgettable. Seasonal dates are announced to the list first.'],
+    ['Can I book a private session?', 'Yes. The tent travels, so we can bring the full ritual to your group, event or stretch of shoreline. Use the form below and pick a private booking.']
+  ];
+  $('#faqList').innerHTML = faqs.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+
+  const band = ['Heat', 'Infusion', 'The wave', 'Cold plunge', 'Rest', 'Repeat'];
+  $('#band').innerHTML = [...band, ...band, ...band, ...band].map(w => `<span>${w}</span>`).join('');
+
+  // ---------- scene: stars, glints, steam
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (tag, attrs) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const stars = $('#stars');
+  for (let i = 0; i < 90; i++) stars.append(el('circle', { cx: rnd() * 1600, cy: rnd() * 420, r: rnd() * 1.6 + .3, opacity: rnd() * .7 + .2 }));
+  const glints = $('#glints');
+  for (let i = 0; i < 26; i++) {
+    const y = 616 + i * i * .42 + i * 4, w = 260 - i * 7 + rnd() * 60, x = 1330 - w / 2 + (rnd() - .5) * 40;
+    glints.append(el('rect', { x, y, width: Math.max(20, w), height: 2.2 + i * .12, rx: 2, fill: i % 3 ? '#F2A541' : '#FFD58A', class: 'glint', style: `animation-delay:${(rnd() * 4).toFixed(2)}s` }));
+  }
+  for (let i = 0; i < 30; i++) {
+    const y = 630 + rnd() * 260, w = 40 + rnd() * 140;
+    glints.append(el('rect', { x: rnd() * 1600, y, width: w, height: 2, rx: 1, fill: '#56A8D6', opacity: .5, class: 'glint', style: `animation-delay:${(rnd() * 4).toFixed(2)}s` }));
+  }
+  const puff = (id, x, y, n, r, spread, dur) => {
+    const g = $(id);
+    for (let i = 0; i < n; i++) {
+      g.append(el('circle', { cx: x + (rnd() - .5) * spread, cy: y, r: r * (.7 + rnd() * .6),
+        style: `animation-delay:${(-rnd() * dur).toFixed(2)}s;animation-duration:${dur}s;--dx:${((rnd() - .3) * 80).toFixed(0)}px` }));
+    }
+  };
+  puff('#chimney', 700, 432, 14, 16, 10, 8);
+  puff('#doorsteam', 660, 640, 8, 26, 50, 10);
+  puff('#tubmist', 1170, 730, 10, 24, 150, 11);
+
+  // ---------- nav background on scroll
+  const nav = $('#nav');
+  const onScroll = () => nav.classList.toggle('solid', scrollY > 40);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // ---------- reveal on scroll
+  document.documentElement.classList.add('js');
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+  reveals.forEach(n => io.observe(n));
+  setTimeout(() => reveals.forEach(n => n.classList.add('in')), 2500); // never leave content hidden
+
+  // ---------- form (static site: no server)
+  $('#joinForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const name = $('#f-name').value.trim(), email = $('#f-email').value.trim(), interest = $('#f-interest').value;
+    const msg = $('#formMsg');
+    if (!name || !/^\S+@\S+\.\S+$/.test(email)) { msg.textContent = 'Please add your name and a valid email.'; return; }
+    if (BOOKING_EMAIL) {
+      const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nInterested in: ${interest}`);
+      location.href = `mailto:${BOOKING_EMAIL}?subject=${encodeURIComponent('Hearth & Flow list')}&body=${body}`;
+      msg.textContent = 'Your email app should open with the details filled in. Just hit send.';
+    } else {
+      msg.textContent = 'Thanks! Sign-ups open at launch. This preview site does not collect details yet.';
+    }
+  });
+
+  // ---------- logo concept switcher
+  const setLogo = k => {
+    const c = HF.concepts[k];
+    $('#navLogo').src = HF.src(k, c.nav, 'Reverse');
+    $('#footLogo').src = HF.src(k, c.primary, 'Reverse');
+    $('#favicon').href = HF.src(k, 'Mark', 'Color');
+    document.querySelectorAll('#reviewBtns button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k));
+    HF.remember(k);
+  };
+  $('#reviewBtns').innerHTML = Object.entries(HF.concepts).map(([k, c]) => `<button type="button" data-k="${k}" title="${c.name}" aria-pressed="false">${k}</button>`).join('');
+  $('#reviewBtns').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setLogo(b.dataset.k); });
+  $('#reviewClose').addEventListener('click', () => $('#review').remove());
+  setLogo(HF.current());
+}
+</script>
+</body>
+</html>
