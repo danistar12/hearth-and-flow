@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hearth &amp; Flow · Logo concepts</title>
-<meta name="description" content="Four logo directions for Hearth & Flow, an Aufguss sauna and cold plunge on Lake Michigan.">
+<meta name="description" content="Two logo systems for Hearth & Flow, an Aufguss sauna and cold plunge on Lake Michigan.">
 <meta name="robots" content="noindex">
-<link rel="icon" type="image/svg+xml" href="assets/logos/A_Entwined/HearthAndFlow_Entwined_Mark_Color.svg">
+<link rel="icon" type="image/svg+xml" href="assets/logos/E_Emblem/HearthAndFlow_Emblem_Mark_Color.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
@@ -34,16 +34,16 @@ h2{font-size:clamp(36px,5vw,58px)}
 .tile{border-radius:18px;display:grid;place-items:center;padding:clamp(24px,4vw,48px);min-height:220px;position:relative}
 .tile img{max-height:340px;width:auto;max-width:100%}
 .tile span{position:absolute;left:16px;bottom:12px;font-size:13px;font-weight:500;opacity:.65}
-.t-hero{grid-column:span 4;background:#fff;min-height:440px}
-.t-dark{grid-column:span 2;background:var(--ink);color:var(--bone)}
-.t-mark{grid-column:span 2;background:#fff}
-.t-ember{grid-column:span 2;background:var(--ember);color:#fff}
-.t-black{grid-column:span 2;background:#fff}
-.t-wide{grid-column:span 6;background:var(--night);color:var(--bone);min-height:200px}
-.t-wide img{max-height:150px}
-.t-mark img,.t-ember img,.t-black img{max-height:190px}
-@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.t-hero,.t-wide{grid-column:span 2}.t-dark,.t-mark,.t-ember,.t-black{grid-column:span 1}.t-hero{min-height:300px}}
-@media(max-width:520px){.grid{grid-template-columns:minmax(0,1fr)}.t-hero,.t-wide,.t-dark,.t-mark,.t-ember,.t-black{grid-column:span 1}}
+.t-hero{grid-column:span 4;background:#fff;min-height:460px}
+.t-hero img{max-height:380px}
+.s2{grid-column:span 2}.s3{grid-column:span 3}.s6{grid-column:span 6}
+.light{background:#fff}.dark{background:var(--ink);color:var(--bone)}.night{background:var(--night);color:var(--bone)}
+.ember{background:var(--ember);color:#fff}.cream{background:#E9E0D2}
+.tile.s6{min-height:240px}.tile.s6 img{max-height:170px}
+.tile.s2 img,.tile.s3 img{max-height:200px}
+.tile.word img{max-height:120px}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.t-hero,.s6{grid-column:span 2}.s2,.s3{grid-column:span 1}.t-hero{min-height:320px}}
+@media(max-width:520px){.grid{grid-template-columns:minmax(0,1fr)}.t-hero,.s6,.s2,.s3{grid-column:span 1}}
 .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid var(--ink);color:var(--ink)}
 .btn.fill{background:var(--ink);color:var(--bone)}
@@ -66,7 +66,7 @@ footer a{color:var(--frost)}
 <header>
   <div class="wrap">
     <h1>Logo concepts: where fire <em>collides</em> with ice.</h1>
-    <p>Four directions for Hearth &amp; Flow. Each one is built around the same idea, the heat of the sauna crashing into the cold of the lake, but each has a very different personality. Look at them big and small, on light and dark, and tell us which one feels like you.</p>
+    <p>Two complete logo systems for Hearth &amp; Flow. Each pairs one of your illustrations of the Aufgussmeister with its own typography, so every piece can be used together or on its own: the full lockup, the emblem alone, the name alone, or just the ampersand. Look at them big and small, on light and dark, and tell us which one feels like you.</p>
     <nav class="jump" id="jump"></nav>
   </div>
 </header>
@@ -84,38 +84,40 @@ footer a{color:var(--frost)}
   <div class="wrap">
     <h2>What we'd love to hear</h2>
     <ol>
-      <li>Which concept feels most like Hearth &amp; Flow? Which is your second choice?</li>
-      <li>Anything you love in one concept that you'd want to borrow into another? Mixing is welcome.</li>
+      <li>Which system feels most like Hearth &amp; Flow: E (Emblem) or F (Flowing)?</li>
+      <li>Would you like to swap pieces? For example, the Emblem illustration with the Flowing name, or the other way round. Mixing is easy.</li>
       <li>How do the colours feel? Warmer, cooler, brighter or more muted?</li>
       <li>Where will the logo live first: tickets, the tent, towels, social, signs on the beach?</li>
     </ol>
   </div>
 </section>
 
-<footer><div class="wrap">Hearth &amp; Flow · Concept round 2 · <a href="index.html">See the website preview</a></div></footer>
+<footer><div class="wrap">Hearth &amp; Flow · Concept round 4 · <a href="index.html">See the website preview</a></div></footer>
 
 <script src="assets/logos.js"></script>
 <script>
 {
-  const files = { A: 'A_Entwined', B: 'B_Slice', C: 'C_HearthArch', D: 'D_Overprint' };
   const zip = k => `assets/downloads/HearthAndFlow_${HF.concepts[k].slug}_logo_files.zip`;
   document.getElementById('jump').innerHTML = Object.entries(HF.concepts).map(([k, c]) => `<a href="#${k}">${k} · ${c.name}</a>`).join('');
   document.getElementById('concepts').innerHTML = Object.entries(HF.concepts).map(([k, c]) => {
-    const wide = c.nav === 'Mark' ? 'Primary' : c.nav;
     return `
     <section id="${k}">
       <div class="wrap">
         <div class="top">
-          <div><p class="letter">Concept ${k}</p><h2>${c.name}</h2></div>
+          <div><p class="letter">System ${k}</p><h2>${c.name}</h2></div>
           <div><p class="idea">${c.idea}</p><p class="voice">${c.voice}</p></div>
         </div>
         <div class="grid">
-          <div class="tile t-hero"><img src="${HF.src(k, c.primary, 'Color')}" alt="${c.name}, primary logo in colour"><span>Primary</span></div>
-          <div class="tile t-dark"><img src="${HF.src(k, c.primary, 'Reverse')}" alt="${c.name}, primary logo on dark"><span>On dark</span></div>
-          <div class="tile t-mark"><img src="${HF.src(k, 'Mark', 'Color')}" alt="${c.name}, mark on its own"><span>Mark</span></div>
-          <div class="tile t-ember"><img src="${HF.src(k, 'Mark', 'White')}" alt="${c.name}, mark on ember"><span>On ember</span></div>
-          <div class="tile t-black"><img src="${HF.src(k, c.primary, 'Black')}" alt="${c.name}, one-colour version"><span>One colour</span></div>
-          <div class="tile t-wide"><img src="${HF.src(k, wide, 'Reverse')}" alt="${c.name}, wide version"><span>Wide, for headers and signs</span></div>
+          <div class="tile t-hero"><img src="${HF.src(k, 'Stacked', 'Color')}" alt="${c.name}, stacked logo in colour"><span>Primary: stacked</span></div>
+          <div class="tile s2 dark"><img src="${HF.src(k, 'Stacked', 'Reverse')}" alt="${c.name}, stacked logo on dark"><span>On dark</span></div>
+          <div class="tile s6 light"><img src="${HF.src(k, 'Horizontal', 'Color')}" alt="${c.name}, horizontal logo"><span>Horizontal</span></div>
+          <div class="tile s2 light"><img src="${HF.src(k, 'Mark', 'Color')}" alt="${c.name}, emblem only"><span>Emblem only</span></div>
+          <div class="tile s2 light word"><img src="${HF.src(k, 'Wordmark', 'Color')}" alt="${c.name}, name only"><span>Name only</span></div>
+          <div class="tile s2 dark word"><img src="${HF.src(k, 'WordmarkTagline', 'Reverse')}" alt="${c.name}, name and tagline on dark"><span>Name and tagline</span></div>
+          <div class="tile s2 ember"><img src="${HF.src(k, 'Monogram', 'White')}" alt="${c.name}, ampersand monogram"><span>Monogram</span></div>
+          <div class="tile s2 cream"><img src="${HF.src(k, 'Stacked', c.mono || 'Black')}" alt="${c.name}, one-colour version"><span>One colour (espresso)</span></div>
+          <div class="tile s2 light"><img src="${HF.src(k, 'Mark', 'Black')}" alt="${c.name}, emblem in black"><span>Black, for stamps and print</span></div>
+          <div class="tile s6 night"><img src="${HF.src(k, 'Inline', 'Reverse')}" alt="${c.name}, inline logo for website headers"><span>Inline, for the website header</span></div>
         </div>
         <div class="actions">
           <a class="btn fill" href="index.html?logo=${k}">See it on the website</a>
