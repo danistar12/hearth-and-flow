@@ -5,11 +5,11 @@ window.HF = (() => {
   const DEFAULT = 'E';
   const concepts = {
     E: { name: 'Emblem', folder: 'E_Emblem', slug: 'Emblem', nav: 'Wordmark', primary: 'Stacked', mono: 'Espresso',
-         idea: 'The Aufgussmeister herself, waist-deep in Lake Michigan and raising the towel. The wave of heat she throws turns from flame into ice above her head. The name is set in classic capitals around a woven ampersand: an ember stroke and a glacier stroke, one over and one under.',
-         voice: 'Ritual, elegant, spa-grade. Playfair Display capitals with Jost. Also works in a single espresso brown.' },
+         idea: 'A sauna host stands in the water, raising a towel as fire and ice meet above her. The illustration brings the ritual to life; a woven ampersand pairs ember and glacier tones in the wordmark.',
+         voice: 'Elegant and grounded, with a sense of ritual. Playfair Display and Jost create a considered balance, supported by a single-colour espresso option.' },
     F: { name: 'Flowing', folder: 'F_Flowing', slug: 'Flowing', nav: 'Wordmark', primary: 'Stacked', mono: 'Espresso',
-         idea: 'She stands at the exact point where a wall of flame meets a breaking wave of ice, arms up, right in the collision. The name repeats the idea: a sweep of cold water slices clean through the ember ampersand.',
-         voice: 'Warm, expressive, confident. Fraunces with Jost. Big on the tent, signs, towels and merch.' }
+         idea: 'A sauna host stands between flame and a breaking wave, arms raised at the point where warmth meets water. The flowing ampersand carries the same contrast into the wordmark.',
+         voice: 'Warm, expressive, and confident. Fraunces and Jost give the system a distinctive voice across the sauna, signage, towels, and digital touchpoints.' }
   };
   // Every lockup each system ships with (file name part, label).
   const lockups = [

@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hearth &amp; Flow · Mobile sauna and cold plunge</title>
-<meta name="description" content="A wood-fired mobile sauna and cold plunge that comes to you: your home, the beach, a retreat or an event. Guided sauna sessions for small groups.">
-<meta property="og:title" content="Hearth & Flow · Aufguss sauna and cold plunge">
-<meta property="og:description" content="A wood-fired mobile sauna and cold plunge that comes to you. Guided sessions for small groups.">
+<title>Hearth &amp; Flow | Mobile Sauna &amp; Cold Plunge</title>
+<meta name="description" content="A wood-fired mobile sauna and cold plunge, brought to your home, lakeside gathering, retreat, or event. Thoughtfully hosted, guided sessions for small groups.">
+<meta property="og:title" content="Hearth &amp; Flow | Mobile Sauna &amp; Cold Plunge">
+<meta property="og:description" content="A wood-fired sauna experience, brought to you. Explore guided sauna sessions, an optional cold plunge, and time to unwind.">
 <meta name="theme-color" content="#0B1F28">
 <link rel="icon" type="image/svg+xml" href="assets/logos/E_Emblem/HearthAndFlow_Emblem_Mark_Color.svg" id="favicon">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,6 +24,8 @@ html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{margin:0;background:var(--night);color:var(--bone);font:17px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
 img,svg{display:block;max-width:100%}
 a{color:inherit}
+a.skip-link{position:absolute;left:16px;top:-100px;z-index:100;background:var(--bone);color:var(--ink);padding:10px 16px;border-radius:8px;text-decoration:none;font-weight:600}
+a.skip-link:focus{top:16px}
 h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.05;margin:0}
 h2{font-size:clamp(34px,5vw,56px)}
 h3{font-size:24px;line-height:1.2}
@@ -48,7 +50,21 @@ em{font-style:italic;font-weight:500}
 .nav ul a{text-decoration:none;opacity:.85}
 .nav ul a:hover{opacity:1;color:var(--flame)}
 .nav .btn{min-height:44px;padding:0 20px}
-@media(max-width:900px){.nav ul{display:none}}
+.nav-toggle{display:none;width:44px;height:44px;border:1px solid rgba(242,236,227,.35);border-radius:50%;background:transparent;color:var(--bone);cursor:pointer;align-items:center;justify-content:center}
+.nav-toggle span,.nav-toggle::before,.nav-toggle::after{content:"";display:block;width:18px;height:2px;background:currentColor;transition:transform .2s,opacity .2s}
+.nav-toggle{gap:5px;flex-direction:column}
+.nav-toggle[aria-expanded=true] span{opacity:0}
+.nav-toggle[aria-expanded=true]::before{transform:translateY(7px) rotate(45deg)}
+.nav-toggle[aria-expanded=true]::after{transform:translateY(-7px) rotate(-45deg)}
+@media(max-width:900px){
+  .nav .wrap{height:68px}
+  .nav ul{display:none;position:absolute;left:var(--pad);right:var(--pad);top:76px;margin:0;padding:18px;border-radius:16px;background:rgba(11,31,40,.98);box-shadow:0 18px 40px rgba(0,0,0,.28)}
+  .nav ul.open{display:grid;gap:4px}
+  .nav ul a{display:block;padding:10px 12px}
+  .nav-toggle{display:flex;margin-left:auto}
+  .nav .brand{margin-right:auto}
+}
+@media(max-width:900px){.nav.solid ul{top:68px}}
 @media(max-width:520px){[data-logo=E] .nav .brand img{height:22px}.nav .brand img{height:34px}.nav .btn{min-height:40px;padding:0 16px;font-size:15px}}
 
 /* ---------- hero */
@@ -65,7 +81,8 @@ em{font-style:italic;font-weight:500}
 .hero-art{display:grid;place-items:center}
 .hero-art img{width:100%;max-height:min(560px,64vh);object-fit:contain}
 @media(max-width:520px){.kicker{letter-spacing:.16em;font-size:12px}}
-@media(max-width:860px){.hero-grid{grid-template-columns:minmax(0,1fr);padding-top:104px}.hero-art{order:-1}.hero-art img{max-height:min(300px,70vw)}}
+@media(max-width:860px){.hero-grid{grid-template-columns:minmax(0,1fr);gap:18px;padding-top:92px;padding-bottom:48px}.hero-art img{max-height:180px}}
+@media(max-width:520px){.hero{min-height:720px}.hero-grid{padding-top:88px}.hero h1{font-size:clamp(40px,12vw,52px)}.hero .lede{margin:20px 0 26px}.hero-art{margin-top:-2px}.hero-art img{max-height:150px}}
 
 /* ---------- marquee */
 .band{background:var(--ember);color:#fff;overflow:hidden;white-space:nowrap;font:500 clamp(20px,2.4vw,28px)/1 var(--serif);font-style:italic}
@@ -178,7 +195,7 @@ footer a:hover{opacity:1;color:var(--flame)}
 .review button[aria-pressed=true]{background:var(--ink);color:var(--bone)}
 .review a{padding:0 10px;color:var(--deep)}
 .review .x{min-width:36px;opacity:.6}
-@media(max-width:520px){.review{flex-wrap:nowrap;gap:2px;padding:6px 6px 6px 12px;font-size:13px}.review button{min-width:36px}.review>span:first-child{display:none}.review a{padding:0 6px}}
+@media(max-width:520px){.review{display:none}.nav .btn{min-height:38px;padding:0 13px;font-size:14px}}
 
 .js .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
 .reveal.in{opacity:1;transform:none}
@@ -186,33 +203,35 @@ footer a:hover{opacity:1;color:var(--flame)}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to main content</a>
 
 <header class="nav" id="nav">
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Hearth &amp; Flow home"><img id="navLogo" src="assets/logos/E_Emblem/HearthAndFlow_Emblem_Wordmark_Reverse.svg" alt="Hearth &amp; Flow"></a>
-    <ul>
-      <li><a href="#ritual">How it works</a></li>
-      <li><a href="#aufguss">Guided sessions</a></li>
+    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navMenu" aria-label="Open menu"><span></span></button>
+    <ul id="navMenu">
+      <li><a href="#ritual">The experience</a></li>
+      <li><a href="#aufguss">Guided sauna</a></li>
       <li><a href="#sessions">Sessions</a></li>
       <li><a href="#where">Where</a></li>
       <li><a href="#faq">FAQ</a></li>
     </ul>
-    <a class="btn btn-fire" href="#book">Book</a>
+    <a class="btn btn-fire" href="#sessions">Explore sessions</a>
   </div>
 </header>
 
-<main id="top">
-<section class="hero" aria-label="Hearth and Flow">
+<main id="main">
+<section class="hero" id="top" aria-label="Hearth and Flow">
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <p class="kicker">Mobile sauna &amp; cold plunge</p>
-      <h1>A wood-fired sauna <em>that comes to you.</em></h1>
-      <p class="lede">Warm up in the sauna, cool off in the cold plunge, and rest. Guided sessions for small groups, wherever you are: your home, the beach, a retreat or an event.</p>
+      <h1>A wood-fired sauna, <em>brought to you.</em></h1>
+      <p class="lede">Make room to slow down. Enjoy guided sauna rounds, an optional cold plunge, and time to rest—at home, by the lake, or at your next gathering.</p>
       <div class="cta">
-        <a class="btn btn-fire" href="#sessions">See sessions</a>
-        <a class="btn btn-ghost" href="#ritual">How it works</a>
+        <a class="btn btn-fire" href="#sessions">Explore sessions</a>
+        <a class="btn btn-ghost" href="#ritual">The experience</a>
       </div>
-      <p class="meta">New to sauna? You're very welcome. Every session is guided.</p>
+      <p class="meta">New to sauna? Every session is guided, and you can take each round at your own pace.</p>
     </div>
     <div class="hero-art"><img id="heroArt" src="assets/logos/E_Emblem/HearthAndFlow_Emblem_Mark_Reverse.svg" alt="Hearth &amp; Flow emblem: a woman raising a towel in the water" width="948" height="948"></div>
   </div>
@@ -223,12 +242,12 @@ footer a:hover{opacity:1;color:var(--flame)}
 <section class="light" id="ritual">
   <div class="wrap">
     <div class="head reveal">
-      <h2>Heat, cool down, rest. Then again.</h2>
-      <p class="lede">That's the whole idea. A session is about ninety minutes, and you can go at whatever pace feels good to you.</p>
+      <h2>A simple ritual. Room to make it your own.</h2>
+      <p class="lede">Move between warmth, cool water, and rest, with a host to guide the experience. Choose the pace that feels right for you.</p>
     </div>
     <div class="track" aria-hidden="true"></div>
     <div class="steps" id="steps"></div>
-    <p class="note">New to sauna? Start with shorter rounds, drink water, and step out whenever you like. The cold plunge is always optional.</p>
+    <p class="note">Drink water, begin with a shorter round if you prefer, and step out whenever you need to. Cold plunges are always optional.</p>
   </div>
 </section>
 
@@ -236,9 +255,9 @@ footer a:hover{opacity:1;color:var(--flame)}
   <div class="wrap explain">
     <div class="reveal">
       <p class="kicker">Guided sessions</p>
-      <h2>Someone looks after the heat, so you can switch off.</h2>
-      <p class="lede" style="margin-top:24px">Your sauna host tends the fire, keeps an eye on everyone and sets the pace. During each round she pours water scented with essential oils, like eucalyptus, lavender or mint, onto the hot stones, then gently fans the warm air around the room with a towel.</p>
-      <p class="lede">This style of guided sauna comes from Germany, where it's called <em>Aufguss</em> (“owf-gooss”). You don't need to know anything about it. Just sit back and breathe.</p>
+      <h2>A guided sauna ritual, thoughtfully hosted.</h2>
+      <p class="lede" style="margin-top:24px">Your host tends the wood-fired stove, guides each round, and helps keep the experience at a comfortable pace. In an <em>Aufguss</em>, water scented with essential oils is poured over the hot stones, then a towel is used to circulate the warm, fragrant air.</p>
+      <p class="lede"><em>Aufguss</em> (owf-gooss) is a German sauna tradition. No prior experience is needed—your host will guide you through each step.</p>
     </div>
     <figure class="photo reveal"><img src="assets/photos/sauna-master.jpg" alt="A sauna host in a red towel pours water onto the stove in a dark wooden sauna" width="1800" height="1200" loading="lazy"></figure>
   </div>
@@ -247,31 +266,31 @@ footer a:hover{opacity:1;color:var(--flame)}
 <section class="split" aria-label="Why hot and cold">
   <div class="fire reveal">
     <h2>The heat.</h2>
-    <p class="lede">Warmth sinks into tired muscles, your breathing slows and your shoulders drop. It's hard to think about your to-do list in there.</p>
+    <p class="lede">Settle into the warmth and let the pace of the session slow things down. Choose your seat, get comfortable, and take a break whenever you need one.</p>
   </div>
   <div class="ice reveal">
     <h2>The cold.</h2>
-    <p class="lede">A cold dip after the heat wakes everything up. Afterwards most people feel clear-headed, calm and pleasantly warm.</p>
+    <p class="lede">After the sauna, choose a brief cold plunge, cool air, or a quiet moment outside. The plunge is optional; the experience is yours to shape.</p>
   </div>
 </section>
-<div class="safety"><div class="wrap">Sauna and cold water aren't right for everyone. If you're pregnant, or have a heart condition, blood pressure concerns or other health questions, please check with your doctor before booking.</div></div>
+<div class="safety"><div class="wrap">Sauna and cold-water immersion may not be suitable for everyone. If you are pregnant, have a heart condition or blood-pressure concerns, or have another health condition, consult your healthcare professional before participating.</div></div>
 
 <section class="dark" id="sessions">
   <div class="wrap">
     <div class="head reveal">
-      <h2>Choose a session.</h2>
-      <p class="lede">Every session includes guided sauna rounds, the cold plunge and time to rest in between.</p>
+      <h2>Choose your session.</h2>
+      <p class="lede">Each session includes guided sauna rounds and time to cool down and rest. Cold plunges are optional.</p>
     </div>
     <div class="tickets" id="tickets"></div>
-    <p class="sample">Sample prices. Final prices and times will be confirmed before launch.</p>
+    <p class="sample">Illustrative pricing only. Final rates, session lengths, dates, and availability will be confirmed before bookings open.</p>
   </div>
 </section>
 
 <section class="where" id="where">
   <div class="wrap">
     <div class="head reveal">
-      <h2>We bring the sauna to you.</h2>
-      <p class="lede">Hearth &amp; Flow is a mobile sauna. The sauna tent, the wood stove and the cold plunge all travel with us, so a session can happen in a backyard, on a beach, at a retreat centre or anywhere with a bit of open space.</p>
+      <h2>A sauna experience, wherever you gather.</h2>
+      <p class="lede">Our mobile setup brings the sauna, wood-fired stove, and cold plunge to you. Host a private session at home, gather by the lake, or bring Hearth &amp; Flow to a retreat or special event. We’ll work with you to confirm that your space is a good fit.</p>
     </div>
     <div class="places" id="places"></div>
   </div>
@@ -280,7 +299,7 @@ footer a:hover{opacity:1;color:var(--flame)}
 
 <section class="light" id="faq">
   <div class="wrap">
-    <div class="head reveal"><h2>Good to know.</h2></div>
+    <div class="head reveal"><h2>Before you arrive.</h2></div>
     <div class="faq" id="faqList"></div>
   </div>
 </section>
@@ -288,8 +307,8 @@ footer a:hover{opacity:1;color:var(--flame)}
 <section class="book" id="book">
   <div class="wrap">
     <div class="reveal">
-      <h2>Hear about new dates first.</h2>
-      <p class="lede" style="margin-top:20px">A short email when new sessions open. Nothing else.</p>
+      <h2>Be first to hear when dates open.</h2>
+      <p class="lede" style="margin-top:20px">We’re preparing our launch updates. This preview form does not collect or send your information yet.</p>
     </div>
     <form id="joinForm" class="reveal" novalidate>
       <label>Name<input id="f-name" name="name" autocomplete="name" required></label>
@@ -302,7 +321,7 @@ footer a:hover{opacity:1;color:var(--flame)}
           <option>A party, team day or wedding</option>
         </select>
       </label>
-      <button class="btn btn-fire" type="submit">Join the list</button>
+      <button class="btn btn-fire" type="submit">Join the interest list</button>
       <p id="formMsg" role="status"></p>
     </form>
   </div>
@@ -314,13 +333,13 @@ footer a:hover{opacity:1;color:var(--flame)}
     <div><img id="footLogo" src="assets/logos/E_Emblem/HearthAndFlow_Emblem_Stacked_Reverse.svg" alt="Hearth &amp; Flow"></div>
     <div>
       <h4>Explore</h4>
-      <ul><li><a href="#ritual">How it works</a></li><li><a href="#aufguss">Guided sessions</a></li><li><a href="#sessions">Sessions</a></li><li><a href="#faq">FAQ</a></li></ul>
+      <ul><li><a href="#ritual">The experience</a></li><li><a href="#aufguss">Guided sauna</a></li><li><a href="#sessions">Sessions</a></li><li><a href="#faq">Plan your visit</a></li></ul>
     </div>
     <div>
-      <h4>Find us</h4>
-      <ul><li>Mobile sauna · we come to you</li><li><a href="#book">Join the list for dates</a></li><li><a href="logos.html">Logo concepts</a></li></ul>
+      <h4>Stay connected</h4>
+      <ul><li>Mobile sauna &amp; cold plunge</li><li><a href="#book">Get opening-date updates</a></li><li><a href="logos.html">Logo concepts</a></li></ul>
     </div>
-    <p class="credits">Photos: <a href="https://commons.wikimedia.org/wiki/File:Sauna_steam_is_called_leil.jpg" rel="noopener">sauna host</a> by Estoniansaunas · <a href="https://commons.wikimedia.org/wiki/File:Sunset_at_Holland_Beach,_Michigan.jpg" rel="noopener">Holland Beach</a> by Matthew T Rader · <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>, via Wikimedia Commons.</p>
+    <p class="credits">Photo credits: <a href="https://commons.wikimedia.org/wiki/File:Sauna_steam_is_called_leil.jpg" rel="noopener">“Sauna steam is called leil”</a> by Estoniansaunas; <a href="https://commons.wikimedia.org/wiki/File:Sunset_at_Holland_Beach,_Michigan.jpg" rel="noopener">“Sunset at Holland Beach, Michigan”</a> by Matthew T. Rader. Both licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a> via Wikimedia Commons.</p>
     <div class="legal"><span>© 2026 Hearth &amp; Flow</span><span>Mobile sauna &amp; cold plunge</span></div>
   </div>
 </footer>
@@ -342,10 +361,10 @@ footer a:hover{opacity:1;color:var(--flame)}
 
   // ---------- content
   const steps = [
-    { t: 'Warm up', d: 'Ten to fifteen minutes in the wood-fired sauna. Sit higher for more heat, lower for less.', m: 'Heat', icon: 'heat' },
-    { t: 'Cool down', d: 'Step into the cold plunge tub, or into the lake when we are by the water. A quick dip is plenty.', m: 'Cold', icon: 'ice' },
-    { t: 'Rest', d: 'Wrap up in a towel, sit outside and let your body settle.', m: 'Rest', icon: 'wave' },
-    { t: 'Repeat', d: 'Most people do two or three rounds. Stop whenever you\'ve had enough.', m: 'Again', icon: 'drop' }
+    { t: 'Warm up', d: 'Settle into the wood-fired sauna for a 10–15 minute round. Sit higher for more heat or lower for a gentler experience.', m: 'Heat', icon: 'heat' },
+    { t: 'Cool down', d: 'Take a brief dip in the cold plunge—or the lake when available. Cold exposure is always optional.', m: 'Cold', icon: 'ice' },
+    { t: 'Rest', d: 'Wrap up in a towel, find a comfortable seat, and take time to cool down between rounds.', m: 'Rest', icon: 'wave' },
+    { t: 'Repeat', d: 'Continue with another round if you like. You can finish whenever you feel ready.', m: 'At your pace', icon: 'drop' }
   ];
   const icons = {
     heat: '<path d="M26 48c-9 0-15-6-15-14 0-9 8-12 9-22 6 4 8 9 8 13 2-3 3-6 3-9 6 5 10 11 10 18 0 8-6 14-15 14z" fill="#D8512A"/><path d="M26 46c-4 0-7-3-7-7 0-5 5-7 7-12 3 4 7 7 7 12 0 4-3 7-7 7z" fill="#F2A541"/>',
@@ -360,33 +379,33 @@ footer a:hover{opacity:1;color:var(--flame)}
     </article>`).join('');
 
   const tickets = [
-    { n: 'Open session', p: '$45', per: 'per person · about 90 minutes', f: ['Join a small group at a public date', 'Two or three guided sauna rounds', 'Cold plunge and time to rest'] },
-    { n: 'Sunset session', p: '$60', per: 'per person · about 2 hours', f: ['A slower, longer session', 'Timed for golden hour', 'Guided sauna rounds and cold plunge'], feature: true },
-    { n: 'Private sauna', p: 'Ask us', per: 'for your group or event', f: ['The whole sauna for your group', 'Friends, family, teams, retreats', 'At your home, beach or venue'] }
+    { n: 'Open session', p: '$45', per: 'per person · approximately 90 minutes', f: ['A small-group session on a scheduled date', 'Two or three guided sauna rounds', 'Optional cold plunge and time to rest'] },
+    { n: 'Sunset session', p: '$60', per: 'per person · approximately 2 hours', f: ['A longer, unhurried experience', 'Scheduled around sunset', 'Guided sauna rounds and optional cold plunge'], feature: true },
+    { n: 'Private session', p: 'Ask us', per: 'for your group or event', f: ['A private experience for your group', 'Ideal for friends, family, retreats, or events', 'Hosted at your home or chosen venue'] }
   ];
   $('#tickets').innerHTML = tickets.map(t => `
     <article class="ticket reveal${t.feature ? ' feature' : ''}">
       <h3>${t.n}</h3><div class="price">${t.p}</div><div class="per">${t.per}</div>
       <ul>${t.f.map(x => `<li>${x}</li>`).join('')}</ul>
-      <a class="btn ${t.feature ? 'btn-fire' : 'btn-ghost'}" href="#book">${t.p === 'Ask us' ? 'Ask us' : 'Join the list'}</a>
+      <a class="btn ${t.feature ? 'btn-fire' : 'btn-ghost'}" href="#book">${t.p === 'Ask us' ? 'Ask about a private session' : 'Get opening-date updates'}</a>
     </article>`).join('');
 
   const places = [
-    { t: 'At home', d: 'A private session in your backyard, driveway or lake house, for your family and friends.' },
-    { t: 'Beaches and parks', d: 'Open sessions at beaches along Lake Michigan and beyond. Dates go to the mailing list first.' },
-    { t: 'Retreats and events', d: 'Retreat centres, wellness weekends, team days, birthdays and weddings. We set up, host and pack out.' }
+    { t: 'At home', d: 'Bring a private sauna session to your backyard, lake house, or another suitable outdoor space.' },
+    { t: 'By the lake', d: 'Join a small-group session at a scheduled lakeside location. Dates and locations will be shared once confirmed.' },
+    { t: 'Retreats and events', d: 'Add a guided sauna experience to a retreat, team gathering, celebration, or special event. We’ll coordinate the setup with you.' }
   ];
   $('#places').innerHTML = places.map(p => `<div class="place reveal"><h3>${p.t}</h3><p>${p.d}</p></div>`).join('');
 
   const faqs = [
-    ['I have never done sauna before. Is that OK?', 'Absolutely. Every session is guided, and we will explain everything before you start.'],
-    ['What should I bring?', 'A swimsuit, two towels, sandals or slides, a water bottle, and a warm layer or robe for between rounds.'],
-    ['Do I have to do the cold plunge?', 'No. A quick dip, a full plunge, or just cool air outside are all fine. Go at your own pace.'],
-    ['How hot does it get?', 'Warm to hot, depending on where you sit. The top bench is hottest. Sit lower for gentler heat, and step out whenever you like.'],
-    ['What are the scents in the steam?', 'Essential oils mixed into the water we pour on the stones, such as eucalyptus, lavender or mint. Let us know about any scent sensitivities or allergies when you book.'],
-    ['Do you run in winter?', 'Yes. Sauna is at its best in cold weather. Winter dates go to the mailing list first.'],
-    ['Where can you set up?', 'Anywhere with a flat, open outdoor space: a backyard, a beach, a retreat centre or an event venue. Tell us about your spot and we will let you know if it works.'],
-    ['Can I book a private session?', 'Yes. The sauna travels, so we can set up at your home, a retreat or your event. Use the form and choose what you are planning.']
+    ['I’m new to sauna. What should I expect?', 'You’re welcome here. Your host will explain the experience, guide each round, and help you find a comfortable pace. No prior sauna experience is needed.'],
+    ['What should I bring?', 'Bring a swimsuit, two towels, sandals or slides, a water bottle, and a warm layer or robe for time between rounds.'],
+    ['Is the cold plunge required?', 'Not at all. The cold plunge is optional. You can cool down in the open air or simply rest between sauna rounds.'],
+    ['How hot is the sauna?', 'The temperature can vary. The upper bench is warmer; a lower seat offers a gentler experience. You’re welcome to step out at any time.'],
+    ['Are essential oils used?', 'Some guided rounds may use essential oils such as eucalyptus, lavender, or mint. Please tell us about any sensitivities or allergies before your session.'],
+    ['Are sessions available in winter?', 'Winter dates will depend on weather, site conditions, and availability. Sign up for updates to hear when dates are announced.'],
+    ['Where can you set up?', 'We can consider outdoor spaces with a flat, open area, including some backyards, lakeside locations, and event venues. Share a few details about your site and we’ll confirm whether it’s suitable.'],
+    ['Can I arrange a private session?', 'Yes. Private sessions can be arranged for a group at home, a retreat, or an event. Choose the private-session option in the interest form to tell us what you have in mind.']
   ];
   $('#faqList').innerHTML = faqs.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('');
 
@@ -397,6 +416,23 @@ footer a:hover{opacity:1;color:var(--flame)}
   const nav = $('#nav');
   const onScroll = () => nav.classList.toggle('solid', scrollY > 40);
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // ---------- mobile navigation
+  const navToggle = $('#navToggle');
+  const navMenu = $('#navMenu');
+  navToggle.addEventListener('click', () => {
+    const open = navToggle.getAttribute('aria-expanded') !== 'true';
+    navToggle.setAttribute('aria-expanded', String(open));
+    navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    navMenu.classList.toggle('open', open);
+  });
+  navMenu.addEventListener('click', e => {
+    if (e.target.closest('a')) {
+      navToggle.setAttribute('aria-expanded', 'false');
+      navToggle.setAttribute('aria-label', 'Open menu');
+      navMenu.classList.remove('open');
+    }
+  });
 
   // ---------- reveal on scroll
   document.documentElement.classList.add('js');
@@ -410,13 +446,13 @@ footer a:hover{opacity:1;color:var(--flame)}
     e.preventDefault();
     const name = $('#f-name').value.trim(), email = $('#f-email').value.trim(), interest = $('#f-interest').value;
     const msg = $('#formMsg');
-    if (!name || !/^\S+@\S+\.\S+$/.test(email)) { msg.textContent = 'Please add your name and a valid email.'; return; }
+    if (!name || !/^\S+@\S+\.\S+$/.test(email)) { msg.textContent = 'Please enter your name and a valid email address.'; return; }
     if (BOOKING_EMAIL) {
       const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nInterested in: ${interest}`);
-      location.href = `mailto:${BOOKING_EMAIL}?subject=${encodeURIComponent('Hearth & Flow list')}&body=${body}`;
-      msg.textContent = 'Your email app should open with the details filled in. Just hit send.';
+      location.href = `mailto:${BOOKING_EMAIL}?subject=${encodeURIComponent('Hearth & Flow interest list')}&body=${body}`;
+      msg.textContent = 'Your email app should open with your details filled in. Review the message, then send it to complete your request.';
     } else {
-      msg.textContent = 'Thanks! Sign-ups open at launch. This preview site does not collect details yet.';
+      msg.textContent = 'This preview form is not connected, so your details have not been sent or saved.';
     }
   });
 
