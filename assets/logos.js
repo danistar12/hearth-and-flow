@@ -8,8 +8,8 @@ window.HF = (() => {
          idea: 'A sauna host stands in the water, raising a towel as fire and ice meet above her. The illustration brings the ritual to life; a woven ampersand pairs ember and glacier tones in the wordmark.',
          voice: 'Elegant and grounded, with a sense of ritual. Playfair Display and Jost create a considered balance, supported by a single-colour espresso option.' },
     F: { name: 'Flowing', folder: 'F_Flowing', slug: 'Flowing', nav: 'Wordmark', primary: 'Stacked', mono: 'Espresso',
-         idea: 'A sauna host stands between flame and a breaking wave, arms raised at the point where warmth meets water. The flowing ampersand carries the same contrast into the wordmark.',
-         voice: 'Warm, expressive, and confident. Fraunces and Jost give the system a distinctive voice across the sauna, signage, towels, and digital touchpoints.' }
+         idea: 'A back-facing sauna host raises a towel between a contained flame and a curling wave. The revised figure brings the two concepts closer, while the flowing ampersand carries the contrast into the wordmark.',
+         voice: 'Warm and expressive, with a more balanced illustration. Fraunces and Jost give the identity a distinctive voice across the sauna, signage, towels, and digital touchpoints.' }
   };
   // Every lockup each system ships with (file name part, label).
   const lockups = [

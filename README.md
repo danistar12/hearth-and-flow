@@ -1,6 +1,6 @@
 # Hearth & Flow — website preview
 
-Static site for Hearth & Flow, an Aufguss sauna and cold plunge experience on the shores of Lake Michigan.
+Static site for Hearth & Flow, a mobile sauna and cold plunge experience.
 
 - `index.html`: the site (no build step, plain HTML/CSS/JS)
 - `logos.html`: logo systems presentation (E Emblem, F Flowing) with downloads
